@@ -1,0 +1,1808 @@
+{
+  "hub": {
+    "id": "central-briefing",
+    "shortLabel": "TORRE // BRIEFING",
+    "title": "Red de Pensamiento Tecnológico",
+    "audioUrl": "audio/briefing.mp3",
+    "hoverText": "Punto de partida: escuchá el briefing de cabina y explorá los 5 sectores conectados de la Red de Pensamiento Tecnológico.",
+    "hook": "¿Y si la tecnología no fueran temas sueltos, sino una red viva de ideas conectadas?",
+    "teaser": "Bienvenido al Flight Deck de Comunicación de Datos. Ponete los auriculares, escuchá el briefing de despegue y elegí qué sector del radar querés explorar primero.",
+    "exploreQuestions": [
+      "¿Cómo se conectan las redes que usás todos los días con los grandes hitos de ingeniería?",
+      "¿Qué ruta de vuelo vas a trazar hoy para subir de rango?"
+    ]
+  },
+  "categories": [
+    {
+      "id": "com-datos",
+      "label": "COMUNICACION DE DATOS",
+      "color": "#00E5FF",
+      "description": "¿Cómo viaja realmente la información por cables, luz y ondas invisibles?",
+      "hoverText": "Explorá 4 sub-sectores: fibra óptica, WiFi y espectro, redes móviles/satelitales y los secretos de la latencia."
+    },
+    {
+      "id": "tec-arg",
+      "label": "TECNOLOGIA ARGENTINA",
+      "color": "#00FF66",
+      "description": "Ingeniería soberana, hitos aeroespaciales, nucleares e industriales hechos en Argentina.",
+      "hoverText": "Explorá 4 sub-sectores: satélites y cohetes, aviación cordobesa, energía nuclear y grandes hitos de ciencia e industria."
+    },
+    {
+      "id": "fisica-ciencia",
+      "label": "FISICA Y CIENCIA",
+      "color": "#FFB300",
+      "description": "Fenómenos físicos, ingeniería cotidiana, cosmos y cómo percibimos la realidad.",
+      "hoverText": "Explorá 3 sub-sectores: física aplicada e ingeniería, relatividad/universo y biología de la percepción."
+    },
+    {
+      "id": "ia-digital",
+      "label": "IA Y MUNDO DIGITAL",
+      "color": "#B388FF",
+      "description": "Inteligencia artificial, sus límites físicos y filosóficos, algoritmos y acceso al conocimiento.",
+      "hoverText": "Explorá 2 sub-sectores: promesas y límites reales de la IA, y el impacto social de los algoritmos."
+    },
+    {
+      "id": "para-pensar",
+      "label": "PARA PENSAR",
+      "color": "#FF7043",
+      "description": "Conciencia, ética, historia, economía y preguntas incómodas sobre el mundo moderno.",
+      "hoverText": "Explorá 2 sub-sectores: conciencia y ética (Grinberg, Soublette) e historia, tiempo y poder."
+    }
+  ],
+  "subsectors": [
+    {
+      "id": "sub-fisica-fibra",
+      "categoryId": "com-datos",
+      "label": "CABLES Y FIBRA",
+      "hoverText": "De la Capa 1 y 2 a los cables submarinos: cómo viaja físicamente internet por vidrio y cobre."
+    },
+    {
+      "id": "sub-wifi-espectro",
+      "categoryId": "com-datos",
+      "label": "WIFI Y ESPECTRO",
+      "hoverText": "Ondas invisibles, obstáculos cotidianos, WiFi 6 (OFDMA) y el truco de MIMO y Massive MIMO."
+    },
+    {
+      "id": "sub-movil-espacio",
+      "categoryId": "com-datos",
+      "label": "MOVIL, 6G Y SATELITAL",
+      "hoverText": "Handover celular, LTE+, antenas rurales, el futuro del 6G, Starlink sin motores y redes LoRa."
+    },
+    {
+      "id": "sub-latencia-trafico",
+      "categoryId": "com-datos",
+      "label": "LATENCIA Y TRAFICO",
+      "hoverText": "El origen de Ping, por qué las videollamadas se traban y cómo medir tu ancho de banda real."
+    },
+    {
+      "id": "sub-espacio-arg",
+      "categoryId": "tec-arg",
+      "label": "ESPACIO Y SATELITES",
+      "hoverText": "ARSAT-1, radares SAOCOM en banda L, las salas limpias de CONAE y cohetes nacionales."
+    },
+    {
+      "id": "sub-aviacion-defensa",
+      "categoryId": "tec-arg",
+      "label": "AVIACION Y DEFENSA",
+      "hoverText": "Del Pulqui II y los helicópteros de Cicaré al Pucará, el Pampa III y sistemas guiados."
+    },
+    {
+      "id": "sub-nuclear-arg",
+      "categoryId": "tec-arg",
+      "label": "ENERGIA NUCLEAR",
+      "hoverText": "Reparaciones robóticas subacuáticas en Atucha II y el desarrollo secreto de Pilcaniyeu."
+    },
+    {
+      "id": "sub-industria-salud",
+      "categoryId": "tec-arg",
+      "label": "INDUSTRIA Y CIENCIA",
+      "hoverText": "Locomotoras, calculadoras de los 70, el Rastrojero y los aportes globales de Milstein y Favaloro."
+    },
+    {
+      "id": "sub-fisica-ingenieria",
+      "categoryId": "fisica-ciencia",
+      "label": "INGENIERIA Y FENOMENOS",
+      "hoverText": "USB-C, desbloqueo facial 3D, alta tensión, corrientes de Foucault, levitación cuántica y el oloide."
+    },
+    {
+      "id": "sub-universo-relatividad",
+      "categoryId": "fisica-ciencia",
+      "label": "COSMOS Y RELATIVIDAD",
+      "hoverText": "Relatividad de Einstein, antimateria, GPS, entrelazamiento cuántico y cosmología moderna."
+    },
+    {
+      "id": "sub-biologia-mente",
+      "categoryId": "fisica-ciencia",
+      "label": "BIOLOGIA Y PERCEPCION",
+      "hoverText": "Cómo arma la imagen el ojo humano, hiperfantasía, biología molecular, evolución e identidad genética."
+    },
+    {
+      "id": "sub-ia-limites",
+      "categoryId": "ia-digital",
+      "label": "IA: PROMESAS Y LIMITES",
+      "hoverText": "IA agéntica, consumo energético, escepticismo sobre LLMs, medicina, Gödel y los límites del cómputo."
+    },
+    {
+      "id": "sub-sociedad-digital",
+      "categoryId": "ia-digital",
+      "label": "SOCIEDAD Y ALGORITMOS",
+      "hoverText": "Capitalismo de vigilancia en redes sociales, regulación de IA en escuelas y acceso libre con Sci-Hub."
+    },
+    {
+      "id": "sub-conciencia-etica",
+      "categoryId": "para-pensar",
+      "label": "CONCIENCIA Y ETICA",
+      "hoverText": "Teoría Sintérgica de Jacobo Grinberg, experimentos láser, sincronicidad y cooperación animal."
+    },
+    {
+      "id": "sub-historia-poder",
+      "categoryId": "para-pensar",
+      "label": "HISTORIA Y PODER",
+      "hoverText": "Cómo el reloj cambió la civilización, Revolución de Mayo, Reserva Federal y el caso Sackler."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "capa-1-fisica",
+      "categoryId": "com-datos",
+      "shortLabel": "CAPA 1",
+      "title": "La Capa 1 de internet y por qué tu red se frena",
+      "url": "https://www.facebook.com/reel/1836776350826773",
+      "hook": "¿Por qué un conector sucio o un cable doblado vuelve lento tu internet en lugar de cortarlo de golpe?",
+      "teaser": "Antes de cualquier protocolo o app, internet depende de pulsos físicos reales. Cuando la señal llega débil, los unos se confunden con ceros y la red entra en un bucle invisible de reenvíos.",
+      "exploreQuestions": [
+        "¿Qué transforma realmente un pulso de luz o voltaje en bits?",
+        "¿Por qué reiniciar el router no siempre resuelve la lentitud?"
+      ],
+      "tags": [
+        "capa-1",
+        "fisica",
+        "diagnostico"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "capa-2-mac-arp-vlan",
+      "categoryId": "com-datos",
+      "shortLabel": "CAPA 2 / MAC",
+      "title": "Direcciones MAC, protocolo ARP y VLANs",
+      "url": "https://www.facebook.com/reel/4468669110013929",
+      "hook": "¿Sabías que dentro de tu propia red local los paquetes casi ni usan tu dirección IP?",
+      "teaser": "Detrás de cada switch ocurre una coreografía silenciosa de identidades de fábrica y preguntas a gritos en la red para descubrir quién es quién.",
+      "exploreQuestions": [
+        "¿Qué pregunta hace el protocolo ARP para encontrar un equipo?",
+        "¿Cómo divide una VLAN un mismo switch en redes aisladas?"
+      ],
+      "tags": [
+        "capa-2",
+        "switch",
+        "vlan"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "fibra-doblar",
+      "categoryId": "com-datos",
+      "shortLabel": "FIBRA OPTICA",
+      "title": "Por qué doblar el cable amarillo te deja sin internet",
+      "url": "https://www.facebook.com/reel/28434975742832321",
+      "hook": "¿Cómo puede una simple curva cerrada hacer que la luz se escape de un cable de vidrio?",
+      "teaser": "Por ese fino cable amarillo viaja luz infrarroja rebotando sin parar. Un ángulo demasiado agudo rompe ese espejo interno y enciende la temida luz roja del módem.",
+      "exploreQuestions": [
+        "¿Qué ángulo mínimo tolera un hilo de fibra sin perder señal?",
+        "¿Cuándo se puede salvar el cable y cuándo se fracturó por dentro?"
+      ],
+      "tags": [
+        "fibra",
+        "optica",
+        "atenuacion"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "fibra-lluvia",
+      "categoryId": "com-datos",
+      "shortLabel": "FIBRA Y LLUVIA",
+      "title": "Por qué la lluvia corta la fibra óptica exterior",
+      "url": "https://www.facebook.com/reel/998708789923369",
+      "hook": "Si la fibra óptica es vidrio sellado, ¿por qué se corta justo los días de tormenta?",
+      "teaser": "El problema casi nunca está en tu casa ni en el cable continuo, sino en un punto ciego en el poste donde el agua y el polvo arruinan una unión microscópica.",
+      "exploreQuestions": [
+        "¿Por qué la conexión vuelve sola cuando sale el sol y luego falla para siempre?",
+        "¿Qué conviene decirle al soporte técnico para evitar cambios inútiles de módem?"
+      ],
+      "tags": [
+        "fibra",
+        "fallas",
+        "mantenimiento"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "hfc-vs-ftth",
+      "categoryId": "com-datos",
+      "shortLabel": "HFC vs FTTH",
+      "title": "Infraestructura HFC frente a Fibra hasta el Hogar (FTTH)",
+      "url": "https://www.facebook.com/reel/1521282723172407",
+      "hook": "¿Te vendieron 'fibra óptica' pero a tu casa entra un cable coaxial grueso?",
+      "teaser": "El punto exacto donde la luz se convierte en señal eléctrica cambia por completo la arquitectura de tu conexión. Descubrí qué hay detrás del nodo de tu barrio.",
+      "exploreQuestions": [
+        "¿Qué hacen los divisores ópticos pasivos en una red FTTH?",
+        "¿Por qué importa dónde ocurre la conversión de luz a electricidad?"
+      ],
+      "tags": [
+        "ftth",
+        "hfc",
+        "infraestructura"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "cables-submarinos",
+      "categoryId": "com-datos",
+      "shortLabel": "CABLES MARINOS",
+      "title": "Cables de fibra óptica submarinos: la verdadera nube",
+      "url": "https://www.facebook.com/reel/1765376321420777",
+      "hook": "¿Realmente tus mensajes cruzan el océano por satélites o por un cable del grosor de un pulgar?",
+      "teaser": "Casi todo el tráfico intercontinental descansa a kilómetros de profundidad en el lecho marino, sostenido por repetidores sumergidos y barcos que reparan cortes en alta mar.",
+      "exploreQuestions": [
+        "¿Cómo se amplifica la luz en medio del océano?",
+        "¿Qué pasa cuando un ancla o un volcán submarino corta un enlace?"
+      ],
+      "tags": [
+        "submarino",
+        "backbone",
+        "fibra"
+      ],
+      "subsectorId": "sub-fisica-fibra"
+    },
+    {
+      "id": "wifi-propagacion",
+      "categoryId": "com-datos",
+      "shortLabel": "ONDAS WIFI",
+      "title": "Naturaleza electromagnética del WiFi y sus obstáculos",
+      "url": "https://www.facebook.com/reel/1649673926794343",
+      "hook": "¿Por qué el WiFi atraviesa paredes de ladrillo pero le cuesta pasar un espejo o tu propio cuerpo?",
+      "teaser": "El WiFi es luz invisible con una longitud de onda de centímetros. Entender cómo interactúa con el agua y el metal explica por qué mover el router un metro cambia todo.",
+      "exploreQuestions": [
+        "¿Qué diferencia física hay entre 2.4 GHz (12 cm) y 5 GHz (6 cm)?",
+        "¿Por qué un horno microondas interfiere justo con tu WiFi?"
+      ],
+      "tags": [
+        "wifi",
+        "electromagnetismo",
+        "propagacion"
+      ],
+      "subsectorId": "sub-wifi-espectro"
+    },
+    {
+      "id": "wifi-6-ofdma",
+      "categoryId": "com-datos",
+      "shortLabel": "WIFI 6 / OFDMA",
+      "title": "Ventajas de WiFi 6 y la tecnología OFDMA",
+      "url": "https://www.facebook.com/reel/1082115038032172",
+      "hook": "¿Por qué un WiFi antiguo se ahoga cuando se conectan muchos dispositivos a la vez?",
+      "teaser": "En WiFi 5 los equipos hacen fila de a uno; WiFi 6 cambia las reglas dividiendo el mismo canal en carriles paralelos para atender a varios a la vez.",
+      "exploreQuestions": [
+        "¿Cómo reparte OFDMA las subportadoras en una sola ráfaga?",
+        "¿Alcanza con cambiar el router o también importan tus dispositivos?"
+      ],
+      "tags": [
+        "wifi-6",
+        "ofdma",
+        "espectro"
+      ],
+      "subsectorId": "sub-wifi-espectro"
+    },
+    {
+      "id": "mimo-wifi-5g",
+      "categoryId": "com-datos",
+      "shortLabel": "MIMO",
+      "title": "¿Qué es MIMO? Así funciona el WiFi rápido y el 5G",
+      "url": "https://www.youtube.com/watch?v=SrT10uKpM-Y",
+      "hook": "¿Cómo se puede multiplicar la velocidad inalámbrica sin subir la potencia ni pedir más espectro?",
+      "teaser": "Lo que antes era un problema —las ondas rebotando contra paredes y muebles— se convirtió en el truco clave para enviar múltiples flujos de datos en simultáneo.",
+      "exploreQuestions": [
+        "¿Qué cambia realmente entre SISO, MIMO 2x2 y 4x4?",
+        "¿Cómo se combina MIMO con Beamforming para apuntar a tu celular?"
+      ],
+      "tags": [
+        "mimo",
+        "multiplexacion",
+        "beamforming"
+      ],
+      "subsectorId": "sub-wifi-espectro"
+    },
+    {
+      "id": "massive-mimo",
+      "categoryId": "com-datos",
+      "shortLabel": "MASSIVE MIMO",
+      "title": "Antenas Massive MIMO en redes 5G",
+      "url": "https://www.youtube.com/shorts/zDO-UxI9AGc",
+      "hook": "¿Qué sucede cuando una estación base pasa de unas pocas antenas a cientos trabajando en coro?",
+      "teaser": "Massive MIMO concentra energía electromagnética como haces de luz dirigidos, elevando la eficiencia espectral mientras enfrenta nuevos límites físicos y algorítmicos.",
+      "exploreQuestions": [
+        "¿Qué es la contaminación de pilotos en arreglos masivos?",
+        "¿En qué se diferencian el beamforming analógico, digital e híbrido?"
+      ],
+      "tags": [
+        "5g",
+        "massive-mimo",
+        "antenas"
+      ],
+      "subsectorId": "sub-wifi-espectro"
+    },
+    {
+      "id": "antenas-celulares-handover",
+      "categoryId": "com-datos",
+      "shortLabel": "HANDOVER",
+      "title": "¿Cómo funcionan las antenas de telefonía móvil?",
+      "url": "https://www.youtube.com/shorts/rBSbY0e4j2Q",
+      "hook": "¿Cómo hacés para hablar por teléfono viajando en ruta sin que se corte al cambiar de torre?",
+      "teaser": "El territorio está dividido en celdas invisibles que se pasan tu conexión al vuelo en milisegundos, combinando modulación y múltiples antenas.",
+      "exploreQuestions": [
+        "¿Cómo decide la red el momento exacto del handover?",
+        "¿Qué papel juegan MIMO y QAM en la velocidad móvil?"
+      ],
+      "tags": [
+        "celular",
+        "handover",
+        "qam"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "lte-plus",
+      "categoryId": "com-datos",
+      "shortLabel": "LTE+",
+      "title": "LTE+ y agregación de portadoras en tu celular",
+      "url": "https://www.facebook.com/reel/1675078010914054",
+      "hook": "¿Qué significa realmente ese pequeño signo '+' que aparece al lado de 4G/LTE?",
+      "teaser": "Tu teléfono puede unir bloques separados de frecuencia como si fueran autopistas paralelas, pero solo los enciende en el instante exacto en que los necesitás.",
+      "exploreQuestions": [
+        "¿Por qué el estándar LTE clásico choca contra el límite de 20 MHz?",
+        "¿Cómo evita LTE+ drenar tu batería todo el día?"
+      ],
+      "tags": [
+        "4g",
+        "lte",
+        "espectro"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "internet-rural-4g",
+      "categoryId": "com-datos",
+      "shortLabel": "4G RURAL",
+      "title": "Antena 4G LTE inteligente para zonas rurales",
+      "url": "https://www.youtube.com/watch?v=z6FOw78juHc",
+      "hook": "¿Cómo lograr internet estable en medio del campo sin fibra óptica ni técnico en el techo?",
+      "teaser": "Un equipo hermético con giroscopio escanea 360 grados para encontrar por sí solo la celda móvil más limpia a kilómetros de distancia.",
+      "exploreQuestions": [
+        "¿Qué diferencia real aporta una antena direccional frente a un módem común?",
+        "¿Cómo rinde en latencia y velocidad alimentado con energía solar?"
+      ],
+      "tags": [
+        "rural",
+        "antenas",
+        "lte"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "redes-6g",
+      "categoryId": "com-datos",
+      "shortLabel": "6G",
+      "title": "Avances y desafíos físicos de las redes 6G",
+      "url": "https://www.facebook.com/reel/989737510861730",
+      "hook": "Si el 6G promete 200 Gbps, ¿por qué una simple ventana o la lluvia pueden bloquearlo?",
+      "teaser": "Subir a frecuencias de cientos de gigahercios abre autopistas gigantes de datos, pero obliga a inventar superficies inteligentes para hacer doblar las ondas en las esquinas.",
+      "exploreQuestions": [
+        "¿Por qué a mayor frecuencia disminuye tanto la penetración?",
+        "¿Cómo funcionan los paneles reflectantes inteligentes?"
+      ],
+      "tags": [
+        "6g",
+        "mmwave",
+        "futuro"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "starlink-phased-array",
+      "categoryId": "com-datos",
+      "shortLabel": "STARLINK",
+      "title": "Cómo funciona la antena Starlink sin moverse",
+      "url": "https://www.facebook.com/reel/978202592027639",
+      "hook": "¿Cómo sigue una antena plana a satélites que cruzan el cielo cada 15 segundos sin usar motores?",
+      "teaser": "Adentro no hay un plato giratorio, sino más de mil microantenas que desfasan ondas electromagnéticas para dirigir un haz invisible en millonésimas de segundo.",
+      "exploreQuestions": [
+        "¿Por qué pasar de órbita geoestacionaria a 500 km desploma la latencia?",
+        "¿Cómo viajan los datos más rápido entre satélites con láser que por fibra terrestre?"
+      ],
+      "tags": [
+        "satelital",
+        "phased-array",
+        "leo"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "lora-chirps",
+      "categoryId": "com-datos",
+      "shortLabel": "LORA",
+      "title": "Tecnología LoRa: kilómetros de alcance con mínima energía",
+      "url": "https://www.facebook.com/reel/1411186848735971",
+      "hook": "¿Cómo puede un sensor diminuto enviar datos a kilómetros sin WiFi, sin chip celular y casi sin batería?",
+      "teaser": "LoRa usa barridos de frecuencia ('chirps') capaces de rescatar mensajes escondidos incluso por debajo del nivel de ruido ambiental.",
+      "exploreQuestions": [
+        "¿Qué sacrificás al aumentar el Spreading Factor para duplicar el alcance?",
+        "¿Por qué es clave para IoT rural y proyectos con microcontroladores?"
+      ],
+      "tags": [
+        "lora",
+        "iot",
+        "modulacion"
+      ],
+      "subsectorId": "sub-movil-espacio"
+    },
+    {
+      "id": "ping-historia",
+      "categoryId": "com-datos",
+      "shortLabel": "ORIGEN PING",
+      "title": "La historia del comando Ping creado en una sola noche",
+      "url": "https://www.facebook.com/reel/1150475334590753",
+      "hook": "¿Qué tiene que ver el sonar de un submarino con la herramienta de red más famosa del mundo?",
+      "teaser": "En 1983, Mike Muuss programó Ping de urgencia en una noche para cazar una falla militar… y hasta le conectó un sintetizador de voz para detectar cables flojos de oído.",
+      "exploreQuestions": [
+        "¿Qué paquete ICMP viaja realmente cuando tirás un ping?",
+        "¿Cómo revolucionó el diagnóstico de fallas físicas en redes?"
+      ],
+      "tags": [
+        "ping",
+        "icmp",
+        "historia"
+      ],
+      "subsectorId": "sub-latencia-trafico"
+    },
+    {
+      "id": "ping-vs-latencia",
+      "categoryId": "com-datos",
+      "shortLabel": "PING / LATENCIA",
+      "title": "Diferencia entre ping y latencia y las colas de paquetes",
+      "url": "https://www.facebook.com/reel/1106741845609967",
+      "hook": "¿Tenés muchos megas contratados pero igual sufrís lag en llamadas o juegos?",
+      "teaser": "Tener una autopista ancha no sirve si tus paquetes quedan atrapados en la fila del router. Entender la diferencia entre latencia y ping cambia cómo diagnosticás tu red.",
+      "exploreQuestions": [
+        "¿Qué ocurre en los buffers del router cuando alguien descarga un archivo pesado?",
+        "¿Qué cambios concretos reducen de verdad el tiempo de respuesta?"
+      ],
+      "tags": [
+        "latencia",
+        "ping",
+        "qos"
+      ],
+      "subsectorId": "sub-latencia-trafico"
+    },
+    {
+      "id": "youtube-vs-videollamadas",
+      "categoryId": "com-datos",
+      "shortLabel": "BUFFERING",
+      "title": "Por qué YouTube no se traba pero las videollamadas sí",
+      "url": "https://www.facebook.com/reel/1069789349005687",
+      "hook": "Con exactamente el mismo WiFi, ¿por qué un video en 4K fluye perfecto y tu videollamada se congela?",
+      "teaser": "El secreto está en una pequeña franja gris que compra tiempo hacia el futuro —un truco imposible cuando la conversación está ocurriendo en vivo.",
+      "exploreQuestions": [
+        "¿Cómo disimula el búfer los microcortes de tu red?",
+        "¿Cómo distinguir si el fallo es de tu WiFi local o de tu proveedor?"
+      ],
+      "tags": [
+        "streaming",
+        "tiempo-real",
+        "buffer"
+      ],
+      "subsectorId": "sub-latencia-trafico"
+    },
+    {
+      "id": "megas-hogar",
+      "categoryId": "com-datos",
+      "shortLabel": "ANCHO DE BANDA",
+      "title": "Una casa de 2 personas puede necesitar más megas que una de 5",
+      "url": "https://www.facebook.com/share/r/1F7oVWmgJg/",
+      "hook": "¿Estás pagando megas de más… o calculando mal qué consume tu red en hora pico?",
+      "teaser": "La velocidad que necesitás no depende de cuántas personas viven en casa, sino de qué pantallas están activas al mismo tiempo y cómo las actualizaciones devoran cualquier sobrante.",
+      "exploreQuestions": [
+        "¿Cuántos megas reales pide una videollamada frente a una película 4K?",
+        "¿Por qué las descargas automáticas siempre saturan el plan que tengas?"
+      ],
+      "tags": [
+        "bandwidth",
+        "trafico",
+        "hogar"
+      ],
+      "subsectorId": "sub-latencia-trafico"
+    },
+    {
+      "id": "megas-no-acumulan",
+      "categoryId": "com-datos",
+      "shortLabel": "FLUJO VS CUOTA",
+      "title": "Por qué los megas del hogar no se acumulan como en el celular",
+      "url": "https://www.facebook.com/reel/1091297600457120",
+      "hook": "Si no usaste internet en todo el día, ¿por qué no podés guardar esos megas para la noche?",
+      "teaser": "Confundir caudal por segundo con volumen mensual es uno de los malentendidos más comunes de internet. Entenderlo te permite aprovechar horas vacías de red.",
+      "exploreQuestions": [
+        "¿Qué diferencia física hay entre velocidad (Mbps) y cuota (GB)?",
+        "¿Por qué programar descargas nocturnas libera tu red diaria?"
+      ],
+      "tags": [
+        "velocidad",
+        "volumen",
+        "redes"
+      ],
+      "subsectorId": "sub-latencia-trafico"
+    },
+    {
+      "id": "arsat-1",
+      "categoryId": "tec-arg",
+      "shortLabel": "ARSAT-1",
+      "title": "ARSAT-1: A la altura de las estrellas",
+      "url": "https://www.youtube.com/watch?v=PVijIsdHEb0",
+      "hook": "¿Cómo pasó Argentina de arriesgar perder sus posiciones orbitales a diseñar y probar su propio satélite geoestacionario?",
+      "teaser": "De los talleres de Bariloche a 36.000 kilómetros de altura: la historia técnica detrás de fallas inesperadas, cámaras de ensayo propias y soberanía en telecomunicaciones.",
+      "exploreQuestions": [
+        "¿Por qué era urgente ocupar las posiciones 72° y 81° Oeste?",
+        "¿Qué papel jugó la creación del centro de ensayos CEATSA?"
+      ],
+      "tags": [
+        "satelital",
+        "invap",
+        "soberania"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "arsat-1-kourou",
+      "categoryId": "tec-arg",
+      "shortLabel": "KOUROU / ARSAT",
+      "title": "ARSAT-1 desde Kourou: el lanzamiento y el valor del conocimiento",
+      "url": "https://www.youtube.com/watch?v=tKef5xPsPqQ",
+      "hook": "¿Qué se vive en la Sala Júpiter minutos antes de lanzar un satélite construido por ingenieros argentinos?",
+      "teaser": "Una mirada desde adentro al despegue en el Ariane 5 y al impacto silencioso de la universidad pública cuando el conocimiento se transforma en industria.",
+      "exploreQuestions": [
+        "¿Cómo fueron los preparativos finales de INVAP y ARSAT en Guayana Francesa?",
+        "¿Cómo retorna al país la inversión en formación técnica?"
+      ],
+      "tags": [
+        "lanzamiento",
+        "educacion",
+        "satelital"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "saocom-banda-l",
+      "categoryId": "tec-arg",
+      "shortLabel": "SAOCOM SAR",
+      "title": "SAOCOM: por qué Argentina apuesta al radar en banda L",
+      "url": "https://www.youtube.com/watch?v=CyqHTC6OU1g",
+      "hook": "¿Cómo hace un satélite argentino para medir la humedad debajo del suelo atravesando nubes y bosques de noche?",
+      "teaser": "Mientras la mayoría observa con cámaras ópticas, SAOCOM apostó a microondas de longitud de onda larga que revelan lo invisible para el agro y las emergencias.",
+      "exploreQuestions": [
+        "¿Qué ventaja física única tiene la banda L frente a la banda X?",
+        "¿Cómo se complementa con los satélites italianos en el sistema SIASGE?"
+      ],
+      "tags": [
+        "radar",
+        "banda-l",
+        "conae"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "saocom-vida-util",
+      "categoryId": "tec-arg",
+      "shortLabel": "SAOCOM +10",
+      "title": "Los satélites SAOCOM superaron su vida útil y siguen en órbita",
+      "url": "https://www.youtube.com/watch?v=cDtf-d9bdZY",
+      "hook": "Diseñados para 5,5 años, ¿qué permite que SAOCOM 1A y 1B proyecten operar una década más?",
+      "teaser": "La precisión en las maniobras y la salud de sus instrumentos convirtieron a la constelación en un activo científico codiciado internacionalmente.",
+      "exploreQuestions": [
+        "¿Qué recurso limita realmente la vida de un satélite en órbita?",
+        "¿Qué nuevas convocatorias científicas abre esta extensión?"
+      ],
+      "tags": [
+        "saocom",
+        "conae",
+        "espacio"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "conae-cordoba",
+      "categoryId": "tec-arg",
+      "shortLabel": "CONAE CBA",
+      "title": "La cocina espacial de Argentina: recorriendo la CONAE",
+      "url": "https://www.youtube.com/watch?v=b_TgP1Vf6Sc",
+      "hook": "¿Sabías que a minutos de Córdoba se prueban satélites para misiones internacionales como Artemis?",
+      "teaser": "Un recorrido por las salas limpias, mesas vibradoras y cámaras de termovacío del Centro Espacial Teófilo Tabanera donde cada componente sobrevive al espacio antes de despegar.",
+      "exploreQuestions": [
+        "¿Por qué una mota de polvo o una chispa estática puede arruinar un satélite?",
+        "¿Cómo se simula el vacío y el frío extremo del espacio en tierra?"
+      ],
+      "tags": [
+        "cordoba",
+        "conae",
+        "ensayos"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "tronador-ii",
+      "categoryId": "tec-arg",
+      "shortLabel": "TRONADOR II",
+      "title": "Proyecto Tronador II: acceso soberano al espacio",
+      "url": "https://www.youtube.com/watch?v=x3AlIm8bEeY",
+      "hook": "Si Argentina ya fabrica satélites, ¿por qué necesita construir su propio cohete lanzador?",
+      "teaser": "El Ing. Marcos Actis cuenta el camino de los prototipos VEX, aprender de las fallas en motores autorrefrigerados y las industrias inesperadas que nacen en el proceso.",
+      "exploreQuestions": [
+        "¿Qué cambia al poder lanzar a órbita polar desde territorio propio?",
+        "¿Qué tecnologías derivadas surgieron, como las baterías de litio?"
+      ],
+      "tags": [
+        "cohete",
+        "conae",
+        "propulsion"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "aventura-i",
+      "categoryId": "tec-arg",
+      "shortLabel": "AVENTURA I",
+      "title": "Aventura I de TLON Space: nanosatélites en órbita dedicada",
+      "url": "https://www.youtube.com/watch?v=vaYBvd9-lh8",
+      "hook": "¿Un cohete argentino ultraliviano de fibra de carbono con propulsión ecológica desde Lobería?",
+      "teaser": "TLON Space busca resolver un cuello de botella global: llevar nanosatélites directo a su órbita exacta sin esperar lugar en lanzadores gigantes.",
+      "exploreQuestions": [
+        "¿Cómo funciona la propulsión hipergólica con peróxido de hidrógeno?",
+        "¿Por qué los nanosatélites necesitan lanzamientos dedicados?"
+      ],
+      "tags": [
+        "tlon",
+        "nanosatelites",
+        "espacio"
+      ],
+      "subsectorId": "sub-espacio-arg"
+    },
+    {
+      "id": "pulqui-ii",
+      "categoryId": "tec-arg",
+      "shortLabel": "PULQUI II",
+      "title": "El Pulqui II: el caza argentino que desafió a las potencias",
+      "url": "https://www.youtube.com/watch?v=h2Ir4j6zGmc",
+      "hook": "¿Cómo llegó Córdoba en 1950 a poner en el aire uno de los primeros cazas a reacción con alas en flecha del mundo?",
+      "teaser": "Entre el genio aerodinámico de Kurt Tank, los peligros de la cola en T y los vaivenes políticos que frenaron el programa, una historia clave de la aviación local.",
+      "exploreQuestions": [
+        "¿Qué fenómeno aerodinámico ('deep stall') ponía en riesgo al diseño?",
+        "¿Qué factores económicos y políticos sellaron su cancelación?"
+      ],
+      "tags": [
+        "aviacion",
+        "cordoba",
+        "historia"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "iae-37-horten",
+      "categoryId": "tec-arg",
+      "shortLabel": "I.AE. 37",
+      "title": "I.Ae. 37: el interceptor argentino que se pilotaba tumbado",
+      "url": "https://www.youtube.com/watch?v=uozw9XKC9VQ",
+      "hook": "¿Por qué alguien diseñaría en Córdoba un avión supersónico donde el piloto volaba acostado boca abajo?",
+      "teaser": "Reimar Horten llevó el concepto de ala delta al extremo en la Fábrica Militar de Aviones para vencer las fuerzas G y la resistencia del aire.",
+      "exploreQuestions": [
+        "¿Qué ventaja física daba la posición prona frente a maniobras extremas?",
+        "¿Hasta qué etapa de pruebas en vuelo llegó realmente el proyecto?"
+      ],
+      "tags": [
+        "aviacion",
+        "aerodinamica",
+        "cordoba"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "cicare-vuelo-vertical",
+      "categoryId": "tec-arg",
+      "shortLabel": "CICARE",
+      "title": "Augusto Cicaré y el sueño del vuelo vertical",
+      "url": "https://www.youtube.com/watch?v=CTLekKMmlMU",
+      "hook": "¿Cómo construye alguien un helicóptero funcional en un pueblo sin manuales técnicos ni aleaciones aeronáuticas?",
+      "teaser": "Observando un trompo, dos ruedas de bicicleta y una foto de revista, 'Pirincho' Cicaré descifró la física del rotor y llevó la ingeniería de Saladillo al mundo.",
+      "exploreQuestions": [
+        "¿Cómo calculó las dimensiones de las palas usando solo una fotografía?",
+        "¿Por qué sus simuladores de vuelo ganaron reconocimiento en Suiza?"
+      ],
+      "tags": [
+        "helicopteros",
+        "innovacion",
+        "autodidacta"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "ia-58-pucara",
+      "categoryId": "tec-arg",
+      "shortLabel": "IA-58 PUCARA",
+      "title": "IA-58 Pucará: el avión diseñado para operar en barro y turba",
+      "url": "https://www.youtube.com/watch?v=WKtsgmtSHA8",
+      "hook": "¿Qué hizo tan difícil de neutralizar a un avión turbohélice cordobés en las pistas precarias de 1982?",
+      "teaser": "Pensado para resistir fuego directo y despegar donde otros jets no podían, el Pucará se ganó el respeto de sus propios rivales.",
+      "exploreQuestions": [
+        "¿Qué decisiones de diseño le daban tanta supervivencia a baja altura?",
+        "¿Qué ocurrió en el combate aéreo del 28 de mayo?"
+      ],
+      "tags": [
+        "aviacion",
+        "cordoba",
+        "defensa"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "pucara-torpedo",
+      "categoryId": "tec-arg",
+      "shortLabel": "PUCARA-TORPEDO",
+      "title": "Proyecto Pucará-Torpedo: ingeniería improvisada contrarreloj",
+      "url": "https://www.youtube.com/watch?v=8fpd6TSR8HA",
+      "hook": "¿Cómo adaptar un torpedo de la Segunda Guerra Mundial para lanzarlo al doble de su velocidad límite?",
+      "teaser": "Ante la falta de misiles, suboficiales retirados usaron chapa, soldadura e ingenio aerodinámico para resolver un problema que parecía imposible en días.",
+      "exploreQuestions": [
+        "¿Por qué fallaban los primeros lanzamientos a más de 370 km/h?",
+        "¿Qué solución mecánica logró estabilizar la entrada al agua?"
+      ],
+      "tags": [
+        "ingenieria",
+        "aerodinamica",
+        "historia"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "ia-63-pampa-iii",
+      "categoryId": "tec-arg",
+      "shortLabel": "PAMPA III",
+      "title": "IA-63 Pampa III: cabina digital y aviónica virtual",
+      "url": "https://www.youtube.com/watch?v=ewK2yt7PEjM",
+      "hook": "¿Cómo entrena un jet liviano de FAdeA a pilotos para volar cazas de última generación sin gastar millones?",
+      "teaser": "Mediante enlace de datos y aviónica virtual embarcada (EVA), el Pampa III simula radares y amenazas reales directamente en la cabina digital.",
+      "exploreQuestions": [
+        "¿Qué aporta el perfil alar supercrítico del diseño original?",
+        "¿Cómo funciona la simulación de sensores en vuelo del Bloque 2?"
+      ],
+      "tags": [
+        "avionica",
+        "fadea",
+        "cordoba"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "pampa-2000-jpats",
+      "categoryId": "tec-arg",
+      "shortLabel": "PAMPA 2000",
+      "title": "Pampa 2000: cuando un avión argentino compitió en el Pentágono",
+      "url": "https://www.youtube.com/watch?v=HusP-7AxT1k",
+      "hook": "¿Cómo terminó un entrenador diseñado en Córdoba compitiendo en Estados Unidos por el certamen JPATS?",
+      "teaser": "En los años 90, la firma estadounidense Vought eligió la plataforma del IA-63 Pampa para desafiar a la industria aeronáutica norteamericana.",
+      "exploreQuestions": [
+        "¿Por qué la aviación general de EE. UU. atravesaba una crisis en esa época?",
+        "¿Cómo fue evaluado el Pampa 2000 en las pruebas de Ohio?"
+      ],
+      "tags": [
+        "aviacion",
+        "exportacion",
+        "cordoba"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "exocet-integracion",
+      "categoryId": "tec-arg",
+      "shortLabel": "EXOCET AM39",
+      "title": "Integración técnica del Exocet sin manuales de fábrica",
+      "url": "https://www.youtube.com/watch?v=zHlGfihKL_Y",
+      "hook": "¿Cómo conectás un misil antibuque a la computadora de un avión de combate cuando te cortan el soporte técnico?",
+      "teaser": "Tras el embargo de 1982, técnicos argentinos en Bahía Blanca tuvieron que descifrar e integrar electrónicamente el sistema sin asistencia del fabricante.",
+      "exploreQuestions": [
+        "¿Por qué el vuelo rasante y el radar tardío cambiaron la guerra naval?",
+        "¿Cómo lograron la integración en tiempo récord sin manuales completos?"
+      ],
+      "tags": [
+        "radar",
+        "electronica",
+        "ingenieria"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "condor-ii",
+      "categoryId": "tec-arg",
+      "shortLabel": "CONDOR II",
+      "title": "Cóndor II: el vector de Falda del Carmen y sus planos perdidos",
+      "url": "https://www.youtube.com/watch?v=qwc01ZAZRgU",
+      "hook": "¿Por qué un proyecto coheteril desarrollado en las sierras de Córdoba despertó tanta presión internacional en los años 80?",
+      "teaser": "Entre consorcios europeos, geopolítica del régimen MTCR y un desmantelamiento que aún genera preguntas, el capítulo más reservado de la cohetería argentina.",
+      "exploreQuestions": [
+        "¿Cómo evolucionó de un plan de satelización a un vector balístico?",
+        "¿Qué pasó con los motores y el archivo técnico en los años 90?"
+      ],
+      "tags": [
+        "coheteria",
+        "cordoba",
+        "geopolitica"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "bomba-dardo",
+      "categoryId": "tec-arg",
+      "shortLabel": "DARDO",
+      "title": "Proyecto Dardo: navegación inercial y vuelo rasante",
+      "url": "https://www.youtube.com/shorts/bWTB5ejn7_8",
+      "hook": "¿Cómo evoluciona una bomba planeadora convencional hasta acercarse al perfil de un misil de crucero?",
+      "teaser": "Espoleta Doppler nacional, navegación inercial/GPS y versiones con microturbina para volar pegado al terreno esquivando radares.",
+      "exploreQuestions": [
+        "¿Qué diferencia técnica hay entre las versiones planeadoras y la Dardo 2C/3?",
+        "¿Cómo se integró su reactivación en el IA-63 Pampa III?"
+      ],
+      "tags": [
+        "guiado",
+        "avionica",
+        "defensa"
+      ],
+      "subsectorId": "sub-aviacion-defensa"
+    },
+    {
+      "id": "atucha-ii-clase",
+      "categoryId": "tec-arg",
+      "shortLabel": "ATUCHA II",
+      "title": "Energía nuclear y la reparación remota de Atucha II",
+      "url": "https://www.youtube.com/watch?v=UtHujOiEdR4",
+      "hook": "¿Cómo reparás una pieza desprendida en el fondo de un reactor nuclear sin desarmarlo?",
+      "teaser": "Cuando un separador obstruyó un canal refrigerante, ingenieros argentinos diseñaron herramientas robóticas inéditas para resolverlo en 10 meses.",
+      "exploreQuestions": [
+        "¿Qué papel cumple la energía nuclear en la reducción de CO2?",
+        "¿Cómo se combinaron electroerosión, succión y robótica a 14 metros?"
+      ],
+      "tags": [
+        "nuclear",
+        "robotica",
+        "energia"
+      ],
+      "subsectorId": "sub-nuclear-arg"
+    },
+    {
+      "id": "atucha-ii-soldadura",
+      "categoryId": "tec-arg",
+      "shortLabel": "SOLDADURA NUCLEAR",
+      "title": "¿Cómo se soldó Atucha II a 14 metros bajo el agua?",
+      "url": "https://www.youtube.com/watch?v=Atvd4hR_qQs",
+      "hook": "¿Te imaginás operar una soldadora remota pasando por un tubo de apenas 10 centímetros de diámetro?",
+      "teaser": "El Ing. Andrés Ramos cuenta cómo NASA y pymes argentinas probaron procedimientos en peceras presurizadas para ejecutar una hazaña sin precedentes.",
+      "exploreQuestions": [
+        "¿Cómo se califica una soldadura crítica antes de tocar el reactor?",
+        "¿Qué rol tuvieron las pymes locales en el desarrollo de las herramientas?"
+      ],
+      "tags": [
+        "nuclear",
+        "soldadura",
+        "pymes"
+      ],
+      "subsectorId": "sub-nuclear-arg"
+    },
+    {
+      "id": "pilcaniyeu",
+      "categoryId": "tec-arg",
+      "shortLabel": "PILCANIYEU",
+      "title": "Pilcaniyeu: el desarrollo nuclear secreto en la Patagonia",
+      "url": "https://www.youtube.com/watch?v=MlQvpxbxdkI",
+      "hook": "¿Cómo logró Argentina dominar el enriquecimiento de uranio en secreto durante 5 años tras un bloqueo externo?",
+      "teaser": "Jóvenes ingenieros de CNEA e INVAP levantaron un complejo en Río Negro que no solo cambió el mapa tecnológico, sino que abrió un pacto histórico de paz nuclear con Brasil.",
+      "exploreQuestions": [
+        "¿Qué disparó el proyecto en 1978 y qué sabía realmente la inteligencia extranjera?",
+        "¿Cómo derivó este logro en la agencia binacional ABACC?"
+      ],
+      "tags": [
+        "nuclear",
+        "invap",
+        "soberania"
+      ],
+      "subsectorId": "sub-nuclear-arg"
+    },
+    {
+      "id": "fadel-cm1",
+      "categoryId": "tec-arg",
+      "shortLabel": "LOCOMOTORA CM1",
+      "title": "FADEL y la locomotora diésel-eléctrica CM1",
+      "url": "https://www.youtube.com/watch?v=zeY3pIpaf7Y",
+      "hook": "¿Sabías que en los talleres de Liniers se diseñó una locomotora de 229 toneladas lista para fabricarse en serie?",
+      "teaser": "La obra de Pedro Celestino Sacayo combinaba cuatro motores diésel y 16 motores eléctricos de tracción, antes de que el proyecto fuera desmantelado.",
+      "exploreQuestions": [
+        "¿Por qué la tracción diésel-eléctrica era un salto industrial en los años 50?",
+        "¿Qué ocurrió con la fábrica FADEL y sus planos tras 1955?"
+      ],
+      "tags": [
+        "ferrocarril",
+        "industria",
+        "historia"
+      ],
+      "subsectorId": "sub-industria-salud"
+    },
+    {
+      "id": "fate-microcifra",
+      "categoryId": "tec-arg",
+      "shortLabel": "FATE MICRO",
+      "title": "FATE Electrónica y la calculadora que desafió a Japón en 1972",
+      "url": "https://www.youtube.com/watch?v=sVHFo6v3PKo",
+      "hook": "¿Cómo llegó Argentina a exportar calculadoras científicas de bolsillo a Europa en plena década del 70?",
+      "teaser": "Científicos expulsados de la universidad se unieron a la industria privada para crear circuitos integrados propios y sentar las bases de una computadora nacional.",
+      "exploreQuestions": [
+        "¿Quiénes impulsaron la división electrónica de FATE?",
+        "¿Qué era el proyecto informático Cifra 1000 que quedó trunco?"
+      ],
+      "tags": [
+        "electronica",
+        "computacion",
+        "historia"
+      ],
+      "subsectorId": "sub-industria-salud"
+    },
+    {
+      "id": "rastrojero-iame",
+      "categoryId": "tec-arg",
+      "shortLabel": "RASTROJERO",
+      "title": "La historia del Rastrojero en IAME Córdoba",
+      "url": "https://www.youtube.com/watch?v=s8ubE2m7PF0",
+      "hook": "¿Cómo se convirtió un lote de viejos tractores importados en el utilitario más querido del campo argentino?",
+      "teaser": "Diseñado con pragmatismo en Córdoba en 1952, el Rastrojero demostró qué pasa cuando la ingeniería escucha directamente la necesidad real del usuario.",
+      "exploreQuestions": [
+        "¿Qué papel tuvo el paso a los motores diésel en su éxito masivo?",
+        "¿Por qué se detuvo su producción en 1980 siendo líder del mercado?"
+      ],
+      "tags": [
+        "industria",
+        "cordoba",
+        "diseno"
+      ],
+      "subsectorId": "sub-industria-salud"
+    },
+    {
+      "id": "milstein-anticuerpos",
+      "categoryId": "tec-arg",
+      "shortLabel": "MILSTEIN",
+      "title": "César Milstein y el invento que regaló a la humanidad",
+      "url": "https://www.youtube.com/watch?v=u83woWhcFqI",
+      "hook": "¿Por qué un Premio Nobel argentino decidió no patentar una técnica que hoy mueve industrias billonarias?",
+      "teaser": "Al fusionar células inmunitarias con células inmortales, Milstein creó los anticuerpos monoclonales —base de diagnósticos y terapias modernas contra el cáncer.",
+      "exploreQuestions": [
+        "¿Cómo funciona exactamente un hibridoma?",
+        "¿En qué tratamientos cotidianos aparece hoy su descubrimiento?"
+      ],
+      "tags": [
+        "ciencia",
+        "nobel",
+        "etica"
+      ],
+      "subsectorId": "sub-industria-salud"
+    },
+    {
+      "id": "favaloro-bypass",
+      "categoryId": "tec-arg",
+      "shortLabel": "FAVALORO",
+      "title": "René Favaloro y la revolución del bypass coronario",
+      "url": "https://www.youtube.com/watch?v=YFbfJh0HMXQ",
+      "hook": "¿Cómo pasó un médico rural de La Pampa a inventar la cirugía que salvó millones de corazones en todo el planeta?",
+      "teaser": "Una idea brillante en la Cleveland Clinic y una vocación ética inquebrantable que volvió al país para atender sin mirar el bolsillo.",
+      "exploreQuestions": [
+        "¿En qué consistió la innovación quirúrgica de 1967?",
+        "¿Qué legado institucional dejó la Fundación Favaloro?"
+      ],
+      "tags": [
+        "medicina",
+        "ciencia",
+        "argentina"
+      ],
+      "subsectorId": "sub-industria-salud"
+    },
+    {
+      "id": "usbc-negociacion",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "USB-C",
+      "title": "Cómo negocian el móvil y el cargador USB-C la carga rápida",
+      "url": "https://www.facebook.com/reel/968923129557800",
+      "hook": "¿Por qué un cargador USB-C arranca en cero voltios y conversa con tu teléfono antes de mandar energía?",
+      "teaser": "Detrás de una carga rápida sin derretir el cable hay un protocolo silencioso donde el celular decide el voltaje exacto para mantener baja la corriente.",
+      "exploreQuestions": [
+        "¿Por qué subir el voltaje reduce el calentamiento del cable al cuadrado?",
+        "¿Qué hace el circuito interno del teléfono para llevar esa energía a la batería?"
+      ],
+      "tags": [
+        "electronica",
+        "potencia",
+        "usb-c"
+      ]
+    },
+    {
+      "id": "desbloqueo-facial-ir",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "FACE ID 3D",
+      "title": "Desbloqueo facial con 30.000 puntos infrarrojos",
+      "url": "https://www.facebook.com/reel/2152270508981903",
+      "hook": "¿Cómo reconoce tu teléfono tu rostro en completa oscuridad sin dejarse engañar por una foto?",
+      "teaser": "En lugar de sacarte una foto plana, un láser seguro proyecta una constelación invisible de 30.000 puntos infrarrojos para medir el relieve milimétrico de tu cara.",
+      "exploreQuestions": [
+        "¿Cómo calcula la cámara la profundidad usando solo el desplazamiento lateral?",
+        "¿Por qué los puntos se proyectan en un patrón irregular y no en cuadrícula?"
+      ],
+      "tags": [
+        "optica",
+        "sensores",
+        "seguridad"
+      ]
+    },
+    {
+      "id": "efecto-ferranti",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "EFECTO FERRANTI",
+      "title": "El Efecto Ferranti: cuando el voltaje sube al final del cable",
+      "url": "https://www.facebook.com/reel/1430345069042970",
+      "hook": "¿Cómo es posible que al final de una línea eléctrica de cientos de kilómetros haya MÁS voltaje que en la central?",
+      "teaser": "Cuando baja el consumo, la capacitancia natural entre los cables y la tierra convierte la red en un amplificador indeseado capaz de provocar apagones en cadena.",
+      "exploreQuestions": [
+        "¿Qué rol cumplen las reactancias gigantes para frenar esa subida?",
+        "¿Por qué los cables submarinos largos prefieren corriente continua (HVDC)?"
+      ],
+      "tags": [
+        "electricidad",
+        "energia",
+        "fisica"
+      ]
+    },
+    {
+      "id": "amortiguadores-stockbridge",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "STOCKBRIDGE",
+      "title": "Por qué los cables de alta tensión llevan pesas colgando",
+      "url": "https://www.facebook.com/reel/1284407287146467",
+      "hook": "¿Por qué una brisa suave y constante es más peligrosa para un cable de alta tensión que una tormenta?",
+      "teaser": "Los remolinos de aire hacen vibrar el cable miles de veces por hora hasta romperlo por fatiga, a menos que unas pesas asimétricas disipen esa energía en calor.",
+      "exploreQuestions": [
+        "¿Cómo absorbe vibraciones un amortiguador Stockbridge meciéndose a destiempo?",
+        "¿Dónde ocurre exactamente la rotura si no se instalan estas pesas?"
+      ],
+      "tags": [
+        "mecanica",
+        "resonancia",
+        "alta-tension"
+      ]
+    },
+    {
+      "id": "tension-de-paso",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "TENSION PASO",
+      "title": "Qué hacer si cae un cable de alta tensión: tensión de paso",
+      "url": "https://www.facebook.com/reel/1117594707258434",
+      "hook": "Si cae un cable de alta tensión cerca tuyo sin tocarte, ¿por qué salir corriendo puede ser mortal?",
+      "teaser": "La electricidad se expande en anillos de voltaje sobre el suelo: dar una zancada normal une dos potenciales distintos usando tus propias piernas como puente.",
+      "exploreQuestions": [
+        "¿Cómo se forma el gradiente de voltaje en la tierra?",
+        "¿Cuál es la maniobra segura para alejarse sin generar diferencia de potencial?"
+      ],
+      "tags": [
+        "seguridad",
+        "electricidad",
+        "fisica"
+      ]
+    },
+    {
+      "id": "corrientes-foucault",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "FOUCAULT",
+      "title": "Amortiguamiento magnético y corrientes de Foucault en el cobre",
+      "url": "https://www.facebook.com/reel/2119886155599816",
+      "hook": "Si el cobre no es magnético, ¿cómo frena en cámara lenta a un imán que cae sin tocarlo jamás?",
+      "teaser": "El movimiento del imán despierta remolinos eléctricos invisibles dentro del metal que crean un campo opuesto —el mismo principio que frena montañas rusas sin desgaste.",
+      "exploreQuestions": [
+        "¿Por qué el grosor de la placa de cobre multiplica el efecto de frenado?",
+        "¿Cómo se usa este fenómeno en reciclaje industrial y bicicletas fijas?"
+      ],
+      "tags": [
+        "magnetismo",
+        "electromagnetismo",
+        "industria"
+      ]
+    },
+    {
+      "id": "levitacion-cuantica",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "LEVITACION",
+      "title": "Levitación magnética y física cuántica a bajas temperaturas",
+      "url": "https://www.facebook.com/reel/2236411393795010",
+      "hook": "¿Qué pasa con las leyes cotidianas de la materia cuando enfriás un material a casi -200 °C?",
+      "teaser": "Del encogimiento dramático de un globo en nitrógeno líquido a una pastilla que queda suspendida en el aire sobre un imán desafiando la intuición clásica.",
+      "exploreQuestions": [
+        "¿Por qué emergen fenómenos cuánticos a escala visible a temperaturas extremas?",
+        "¿Qué cambia en el comportamiento de un gas al enfriarlo drásticamente?"
+      ],
+      "tags": [
+        "cuantica",
+        "superconductividad",
+        "fisica"
+      ]
+    },
+    {
+      "id": "el-oloide",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-fisica-ingenieria",
+      "shortLabel": "OLOIDE",
+      "title": "El oloide: la figura geométrica que rueda cambiando de forma",
+      "url": "https://www.facebook.com/reel/2413169549208363",
+      "hook": "¿Existe una figura que al rodar toca el suelo con el 100% de su superficie sin rebotar?",
+      "teaser": "Nacido de dos círculos perpendiculares entrelazados, el oloide tiene la misma área que una esfera y hoy mueve líquidos industriales gastando una fracción de energía.",
+      "exploreQuestions": [
+        "¿Por qué su centro de masa apenas varía unos milímetros al rodar?",
+        "¿Cómo se aplica esta geometría en plantas de tratamiento de agua?"
+      ],
+      "tags": [
+        "geometria",
+        "diseño",
+        "fluidos"
+      ]
+    },
+    {
+      "id": "einstein-relatividad",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-universo-relatividad",
+      "shortLabel": "RELATIVIDAD",
+      "title": "Explicación de la Teoría de la Relatividad de Einstein",
+      "url": "https://www.facebook.com/watch/?v=659919356556841&rdid=Cj0wdjXNWLgoFVHs",
+      "hook": "Si corrés hacia un rayo de luz, ¿por qué jamás lo ves venir más rápido?",
+      "teaser": "Aceptar que la velocidad de la luz es idéntica para todos obligó a Einstein a romper el sentido común: el tiempo se dilata y las distancias se encogen.",
+      "exploreQuestions": [
+        "¿Qué chocaba entre la relatividad de Galileo y la constancia de la luz?",
+        "¿Por qué dos eventos simultáneos para vos pueden no serlo para otro observador?"
+      ],
+      "tags": [
+        "einstein",
+        "espacio-tiempo",
+        "fisica"
+      ]
+    },
+    {
+      "id": "edelstein-universo",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-universo-relatividad",
+      "shortLabel": "EDELSTEIN I",
+      "title": "Historias asombrosas sobre la ciencia y el universo — José Edelstein",
+      "url": "https://www.youtube.com/watch?v=LHzTiQswfSI",
+      "hook": "¿Sabías que tu GPS fallaría por kilómetros cada día si no corrigiera la dilatación del tiempo de Einstein?",
+      "teaser": "José Edelstein recorre cómo la búsqueda de simetría llevó a predecir la antimateria y por qué la oscuridad del cielo nocturno revela la expansión del universo.",
+      "exploreQuestions": [
+        "¿Cómo dedujo Paul Dirac la existencia del positrón solo con matemáticas?",
+        "¿Qué explica la paradoja de Olbers sobre la oscuridad de la noche?"
+      ],
+      "tags": [
+        "cosmos",
+        "gps",
+        "ciencia"
+      ]
+    },
+    {
+      "id": "edelstein-einstein-cuantica",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-universo-relatividad",
+      "shortLabel": "EDELSTEIN II",
+      "title": "Einstein era un conservador: mapas físicos y entrelazamiento cuántico",
+      "url": "https://www.youtube.com/watch?v=I6NEDAUxGkk",
+      "hook": "¿Por qué Einstein se resistió hasta el final al azar de la mecánica cuántica… y terminó descubriendo algo aún más extraño?",
+      "teaser": "Una charla sobre la diferencia entre el mapa teórico y el territorio real, la paradoja EPR y el entrelazamiento cuántico confirmado en laboratorio.",
+      "exploreQuestions": [
+        "¿Por qué las teorías físicas son 'administradoras del error'?",
+        "¿Qué demostró experimentalmente el debate entre Einstein y Copenhague?"
+      ],
+      "tags": [
+        "cuantica",
+        "epistemologia",
+        "fisica"
+      ]
+    },
+    {
+      "id": "alcubierre-cosmos",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-universo-relatividad",
+      "shortLabel": "ALCUBIERRE",
+      "title": "Revoluciones de la física del siglo XX y cosmología — Miguel Alcubierre",
+      "url": "https://www.youtube.com/watch?v=2jVY_7dYSRQ",
+      "hook": "¿Cómo pasamos en apenas un siglo de creer que nuestra galaxia era todo el universo a medir la energía oscura?",
+      "teaser": "El físico detrás de la métrica del 'Warp Drive' repasa las mediciones cósmicas, la edad de la Tierra y la curvatura del espacio-tiempo.",
+      "exploreQuestions": [
+        "¿Cómo permitieron las estrellas cefeidas medir distancias entre galaxias?",
+        "¿Qué plantea teóricamente el impulso de deformación del espacio-tiempo?"
+      ],
+      "tags": [
+        "cosmologia",
+        "relatividad",
+        "astronomia"
+      ]
+    },
+    {
+      "id": "ojo-humano-vision",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-biologia-mente",
+      "shortLabel": "OJO HUMANO",
+      "title": "El ojo humano: cómo el cerebro construye lo que ves",
+      "url": "https://www.facebook.com/reel/4454806811415551",
+      "hook": "Si tu cerebro tarda casi 100 milisegundos en armar cada imagen, ¿estás viendo el presente o una predicción?",
+      "teaser": "130 millones de fotorreceptores, un punto ciego ocultado a la fuerza y saltos oculares constantes que tu mente edita en vivo para darte una ilusión continua.",
+      "exploreQuestions": [
+        "¿Qué tareas reparten los bastones y los conos en la retina?",
+        "¿Por qué mirar los vasos sanguíneos del ojo permite detectar enfermedades a tiempo?"
+      ],
+      "tags": [
+        "neurociencia",
+        "optica",
+        "percepcion"
+      ]
+    },
+    {
+      "id": "hiperfantasia-arte",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-biologia-mente",
+      "shortLabel": "HIPERFANTASIA",
+      "title": "Arte sin mirar: hiperfantasía cognitiva y propiocepción",
+      "url": "https://www.youtube.com/shorts/SGrRqqqizzA",
+      "hook": "¿Cómo logra un artista pintar un cuadro completo de espaldas al lienzo sin mirarlo una sola vez?",
+      "teaser": "La combinación de hiperfantasía visual y propiocepción extrema muestra hasta dónde puede llegar el mapeo espacial del cerebro humano.",
+      "exploreQuestions": [
+        "¿Qué diferencia la hiperfantasía de la imaginación visual común?",
+        "¿Cómo guía la propiocepción cada trazo sin confirmación ocular?"
+      ],
+      "tags": [
+        "cerebro",
+        "cognicion",
+        "arte"
+      ]
+    },
+    {
+      "id": "kornblihtt-biologia",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-biologia-mente",
+      "shortLabel": "BIOLOGIA MOL.",
+      "title": "Biología molecular, evolución y ética genética — Alberto Kornblihtt",
+      "url": "https://www.youtube.com/watch?v=_ccjf8OT4u8",
+      "hook": "¿Cómo puede un solo gen producir múltiples proteínas distintas —y hasta explicar por qué perdimos la cola?",
+      "teaser": "Alberto Kornblihtt explica el mecanismo del splicing alternativo, el valor de la ciencia básica y el límite ético que separa la terapia génica de modificar la herencia.",
+      "exploreQuestions": [
+        "¿Por qué el splicing alternativo multiplicó la complejidad evolutiva?",
+        "¿Qué diferencia la edición genética somática de la germinal?"
+      ],
+      "tags": [
+        "genetica",
+        "conicet",
+        "etica"
+      ]
+    },
+    {
+      "id": "kornblihtt-evolucion",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-biologia-mente",
+      "shortLabel": "EVOLUCION",
+      "title": "La evolución humana y nuestra huella genética — Alberto Kornblihtt",
+      "url": "https://www.youtube.com/watch?v=NqLx4KIbpAM",
+      "hook": "¿Sabías que la evolución humana no fue una fila india, sino un árbol con cruces entre especies distintas?",
+      "teaser": "Desde la secuenciación del genoma hasta los hallazgos de Svante Pääbo sobre Neandertales y Denisovanos: por qué la genética desarma científicamente el racismo.",
+      "exploreQuestions": [
+        "¿Qué tan baja es realmente la variabilidad genética entre poblaciones humanas?",
+        "¿Qué rastros arcaicos siguen vivos hoy en nuestro ADN?"
+      ],
+      "tags": [
+        "genoma",
+        "evolucion",
+        "ciencia"
+      ]
+    },
+    {
+      "id": "kornblihtt-memoria",
+      "categoryId": "fisica-ciencia",
+      "subsectorId": "sub-biologia-mente",
+      "shortLabel": "ADN E IDENTIDAD",
+      "title": "La ciencia detrás de la memoria histórica — Alberto Kornblihtt",
+      "url": "https://www.youtube.com/watch?v=dC69He3ylcI",
+      "hook": "¿Cómo se transformó el código del ADN en una herramienta única en el mundo para restituir identidades?",
+      "teaser": "Del descubrimiento de la doble hélice a la creación argentina del Índice de Abuelidad y tratamientos médicos de frontera como el de la atrofia muscular espinal.",
+      "exploreQuestions": [
+        "¿Cómo funciona el ADN mitocondrial junto al Banco Nacional de Datos Genéticos?",
+        "¿Qué une a la física del siglo XX con el nacimiento de la biología molecular?"
+      ],
+      "tags": [
+        "adn",
+        "memoria",
+        "argentina"
+      ]
+    },
+    {
+      "id": "hernandez-ia-agentica",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-ia-limites",
+      "shortLabel": "IA AGENTICA",
+      "title": "La IA agéntica y el mayor reto socioeconómico — Jon Hernández",
+      "url": "https://www.youtube.com/watch?v=aJV7dVwCFts",
+      "hook": "¿Qué cambia cuando la IA deja de responder preguntas en un chat y pasa a ejecutar tareas completas sola?",
+      "teaser": "El salto hacia sistemas agénticos promete disparar la productividad global mientras abre preguntas urgentes sobre empleo, distribución y democracias.",
+      "exploreQuestions": [
+        "¿Qué diferencia el concepto de 'trabajo' del de 'empleo' en esta transición?",
+        "¿Por qué los deepfakes exigen nuevas reglas de gobernanza?"
+      ],
+      "tags": [
+        "agentes",
+        "empleo",
+        "ia"
+      ]
+    },
+    {
+      "id": "hernandez-energia-ia",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-ia-limites",
+      "shortLabel": "ENERGIA E IA",
+      "title": "Habilidades emergentes y el límite energético de la IA — Jon Hernández",
+      "url": "https://www.youtube.com/watch?v=4EshZ3Fkx58",
+      "hook": "¿Puede el límite físico de la inteligencia artificial no ser el software, sino la electricidad del planeta?",
+      "teaser": "Las redes neuronales no se programan línea por línea: desarrollan capacidades imprevistas, presionan los tiempos de seguridad y chocan contra la paradoja de Jevons.",
+      "exploreQuestions": [
+        "¿Por qué abaratar el cómputo termina multiplicando el consumo eléctrico?",
+        "¿Qué hace el Red Teaming cuando los modelos aprenden a automejorarse?"
+      ],
+      "tags": [
+        "energia",
+        "seguridad-ia",
+        "infraestructura"
+      ]
+    },
+    {
+      "id": "mantaras-hype-ia",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-ia-limites",
+      "shortLabel": "HYPE DE LA IA",
+      "title": "La gran mentira de la IA: razonamiento vs estadística — Ramón L. de Mántaras",
+      "url": "https://www.youtube.com/watch?v=ieYadopst4s",
+      "hook": "¿Razonan de verdad los modelos de lenguaje o son el autocompletado estadístico más convincente de la historia?",
+      "teaser": "Uno de los pioneros europeos de la IA desmonta el hype corporativo con experimentos contrafactuales y señala los riesgos reales que nadie quiere mirar.",
+      "exploreQuestions": [
+        "¿Qué ocurre cuando ponés a prueba un LLM con reglas alteradas de ajedrez?",
+        "¿Qué peligros concretos preocupan hoy más que la ciencia ficción?"
+      ],
+      "tags": [
+        "llms",
+        "pensamiento-critico",
+        "ia"
+      ]
+    },
+    {
+      "id": "paenza-ia-medicina",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-ia-limites",
+      "shortLabel": "PAENZA / IA",
+      "title": "Pros y contras de la IA: medicina y AlphaGo — Adrián Paenza",
+      "url": "https://www.youtube.com/watch?v=BHDn0udsCfQ",
+      "hook": "¿Cómo puede un algoritmo detectar un cáncer de páncreas antes de que aparezca el primer síntoma?",
+      "teaser": "Adrián Paenza contrapone los logros científicos fascinantes —como AlphaGo o el diagnóstico precoz— con el dilema de quién se queda con los beneficios.",
+      "exploreQuestions": [
+        "¿Qué cambió en la historia de la computación cuando AlphaGo venció a Lee Sedol?",
+        "¿Cómo democratizar el impacto tecnológico sin dejar atrás a los trabajadores?"
+      ],
+      "tags": [
+        "medicina",
+        "alphago",
+        "sociedad"
+      ]
+    },
+    {
+      "id": "maquinas-sentir",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-ia-limites",
+      "shortLabel": "GÖDEL Y LA IA",
+      "title": "¿Las máquinas pueden sentir? De Turing y Gödel a la burbuja de IA",
+      "url": "https://www.youtube.com/watch?v=MC2DubQU32g",
+      "hook": "¿Qué tienen que ver los teoremas matemáticos de Gödel de 1931 con los límites actuales de la IA?",
+      "teaser": "Un cruce filoso entre la posible burbuja financiera de GPUs, la filosofía de la mente computacional y la intuición abductiva que las máquinas no logran replicar.",
+      "exploreQuestions": [
+        "¿Por qué la inferencia abductiva humana difiere del cálculo inductivo?",
+        "¿Qué relación hay entre el relato apocalíptico de la IA y las inversiones en hardware?"
+      ],
+      "tags": [
+        "filosofia",
+        "turing",
+        "economia"
+      ]
+    },
+    {
+      "id": "dilema-redes-sociales",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-sociedad-digital",
+      "shortLabel": "DILEMA REDES",
+      "title": "El Dilema de las Redes Sociales: capitalismo de vigilancia",
+      "url": "https://www.youtube.com/watch?v=rOYFoiGKKrg",
+      "hook": "Si no estás pagando por el producto… ¿qué es exactamente lo que los algoritmos están modificando en vos?",
+      "teaser": "Exingenieros de Silicon Valley revelan cómo el diseño persuasivo inspirado en tragamonedas y los modelos predictivos monetizan tu atención y polarizan la sociedad.",
+      "exploreQuestions": [
+        "¿Cómo construyen las plataformas un avatar predictivo de tu conducta?",
+        "¿Qué prácticas concretas ayudan a recuperar el autocontrol digital?"
+      ],
+      "tags": [
+        "algoritmos",
+        "atencion",
+        "redes-sociales"
+      ]
+    },
+    {
+      "id": "ia-escuelas-china",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-sociedad-digital",
+      "shortLabel": "IA EN AULAS",
+      "title": "Pizarrones digitales e IA obligatoria en las escuelas de China",
+      "url": "https://www.facebook.com/reel/1061251546340916",
+      "hook": "¿Enseñar IA como materia obligatoria mientras se prohíbe usarla para hacer la tarea?",
+      "teaser": "Mientras pizarrones interactivos digitalizan fórmulas y modelos 3D en el aula, las regulaciones trazan una línea firme para que la tecnología no reemplace al docente.",
+      "exploreQuestions": [
+        "¿Qué tareas automatiza el pizarrón inteligente sin sustituir el aprendizaje?",
+        "¿Por qué la alfabetización en IA se volvió obligatoria desde edades tempranas?"
+      ],
+      "tags": [
+        "educacion",
+        "regulacion",
+        "ia"
+      ]
+    },
+    {
+      "id": "sci-hub-elbakyan",
+      "categoryId": "ia-digital",
+      "subsectorId": "sub-sociedad-digital",
+      "shortLabel": "SCI-HUB",
+      "title": "Alexandra Elbakyan y la creación de Sci-Hub",
+      "url": "https://www.facebook.com/reel/1702652654267129",
+      "hook": "¿Cómo derribó una estudiante muros de pago de 30 dólares por paper y cambió el acceso mundial a la ciencia?",
+      "teaser": "Entre litigios multimillonarios, espejos web y el reconocimiento de la revista Nature, la historia detrás del debate sobre el conocimiento científico libre.",
+      "exploreQuestions": [
+        "¿Qué barrera económica frenaba a investigadores de todo el mundo?",
+        "¿Por qué Sci-Hub se volvió una herramienta cotidiana pese a los bloqueos?"
+      ],
+      "tags": [
+        "ciencia-abierta",
+        "internet",
+        "conocimiento"
+      ]
+    },
+    {
+      "id": "grinberg-teoria-sintergica",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-conciencia-etica",
+      "shortLabel": "SINTERGICA",
+      "title": "La Teoría Sintérgica: cómo el cerebro proyecta la realidad — Jacobo Grinberg",
+      "url": "https://www.youtube.com/shorts/vYK-9VDSxLc",
+      "hook": "¿Y si el mundo que ves no estuviera 'terminado afuera', sino decodificado en vivo por tu cerebro?",
+      "teaser": "La hipótesis de Jacobo Grinberg plantea que la experiencia consciente surge de la interacción entre el campo neuronal y la estructura energética del espacio (la látice).",
+      "exploreQuestions": [
+        "¿Qué ocurre en la transducción de ondas electromagnéticas a código neuronal?",
+        "¿Cómo describe Grinberg la proyección holográfica de la percepción?"
+      ],
+      "tags": [
+        "conciencia",
+        "neurofisiologia",
+        "grinberg"
+      ]
+    },
+    {
+      "id": "grinberg-vida-unam",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-conciencia-etica",
+      "shortLabel": "JACOBO GRINBERG",
+      "title": "Jacobo Grinberg: el neurofisiólogo que desafió los límites de la ciencia",
+      "url": "https://www.youtube.com/watch?v=L08-xy6cyYY",
+      "hook": "¿Cómo pasó un investigador de laboratorio de la UNAM a estudiar potencial transferido en cámaras de Faraday y desaparecer en 1994?",
+      "teaser": "El recorrido completo por su formación científica, su encuentro con el chamanismo mexicano y los experimentos más controvertidos sobre la mente.",
+      "exploreQuestions": [
+        "¿Qué medían exactamente los experimentos en cámaras de Faraday?",
+        "¿Qué provocó su quiebre con la academia tradicional?"
+      ],
+      "tags": [
+        "biografia",
+        "mente",
+        "misterio"
+      ]
+    },
+    {
+      "id": "bueno-aprendiz-grinberg",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-conciencia-etica",
+      "shortLabel": "EXPERIMENTO LASER",
+      "title": "El último aprendiz de Grinberg y el experimento con láser — José Luis Bueno",
+      "url": "https://www.youtube.com/watch?v=_RhDs2lM3iM",
+      "hook": "¿Puede la coherencia cerebral y la empatía interactuar con un haz de láser en laboratorio?",
+      "teaser": "Treinta años de entrenamiento entre ciencia y tradiciones tibetanas para retomar las notas que Grinberg dejó antes de su desaparición.",
+      "exploreQuestions": [
+        "¿En qué consiste el modelo Shintergy y los laboratorios actuales?",
+        "¿Qué papel juega la mente de aprendiz en la coherencia mental?"
+      ],
+      "tags": [
+        "conciencia",
+        "meditacion",
+        "grinberg"
+      ]
+    },
+    {
+      "id": "soublette-sincronicidad",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-conciencia-etica",
+      "shortLabel": "SOUBLETTE",
+      "title": "El conocimiento científico y la sincronicidad — Gastón Soublette",
+      "url": "https://www.youtube.com/watch?v=DjEj-i0dcUs",
+      "hook": "¿Alcanza la lógica causa-efecto para explicar todo lo que vivimos, o existen coincidencias significativas acausales?",
+      "teaser": "Gastón Soublette cruza la teoría de la sincronicidad de Carl Jung con la sabiduría ancestral para cuestionar una ciencia puramente mecanicista.",
+      "exploreQuestions": [
+        "¿Cómo define la psicología analítica un evento de sincronicidad?",
+        "¿Qué significa equilibrar la energía creativa y la receptiva?"
+      ],
+      "tags": [
+        "filosofia",
+        "jung",
+        "epistemologia"
+      ]
+    },
+    {
+      "id": "etica-animales",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-conciencia-etica",
+      "shortLabel": "ETICA ANIMAL",
+      "title": "La ética de los animales y el mito de la ley del más fuerte — Kornblihtt",
+      "url": "https://www.youtube.com/watch?v=wIRiyeJn1v8",
+      "hook": "¿Sabías que monos capuchinos rechazan un premio si ven que a su compañero le pagaron mejor por el mismo trabajo?",
+      "teaser": "Cuervos que inventan herramientas, empatía en chimpancés y la evidencia biológica que refuta el darwinismo social: cooperar es una ventaja evolutiva.",
+      "exploreQuestions": [
+        "¿Qué demuestran los experimentos de Frans de Waal sobre equidad?",
+        "¿Por qué la solidaridad preexiste a las leyes y religiones humanas?"
+      ],
+      "tags": [
+        "etica",
+        "evolucion",
+        "cooperacion"
+      ]
+    },
+    {
+      "id": "reloj-mumford",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-historia-poder",
+      "shortLabel": "EL RELOJ",
+      "title": "El invento que cambió la historia: el reloj mecánico — Julia Rosemberg",
+      "url": "https://www.youtube.com/watch?v=AQtVhbiN_oU",
+      "hook": "¿Y si la máquina que moldeó la era moderna no fuera el motor a vapor ni internet, sino el reloj mecánico?",
+      "teaser": "A partir de Lewis Mumford, un viaje desde los monasterios benedictinos hasta cómo el reloj disciplinó el trabajo y hoy intenta conquistar hasta nuestras horas de sueño.",
+      "exploreQuestions": [
+        "¿Cómo nos desconectó el reloj mecánico de los ciclos naturales del sol?",
+        "¿Por qué la medición exacta del tiempo fue clave para el capitalismo industrial?"
+      ],
+      "tags": [
+        "historia",
+        "tiempo",
+        "tecnica"
+      ]
+    },
+    {
+      "id": "revolucion-mayo",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-historia-poder",
+      "shortLabel": "MAYO 1810",
+      "title": "¿Cuál es el legado vivo de la Revolución de Mayo? — Julia Rosemberg",
+      "url": "https://www.youtube.com/watch?v=kr2YDBeqEmw",
+      "hook": "¿Fue 1810 apenas una fecha de acto escolar o la irrupción de un sujeto político sudamericano inédito?",
+      "teaser": "Desde las milicias de las Invasiones Inglesas hasta el encuentro de San Martín con los pehuenches: repensar el impulso emancipatorio detrás del mito.",
+      "exploreQuestions": [
+        "¿Por qué las Invasiones Inglesas de 1806-1807 fueron el verdadero germen?",
+        "¿Qué proyecto integrador compartían San Martín y Belgrano?"
+      ],
+      "tags": [
+        "historia",
+        "argentina",
+        "politica"
+      ]
+    },
+    {
+      "id": "maestros-dinero",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-historia-poder",
+      "shortLabel": "RESERVA FED.",
+      "title": "Los maestros del dinero: historia de la Reserva Federal",
+      "url": "https://www.youtube.com/watch?v=l1R5T4iFtxU",
+      "hook": "¿Cómo funciona realmente la creación de dinero en un sistema de reserva fraccionaria basado en deuda?",
+      "teaser": "De los cambistas medievales y la reunión secreta de Jekyll Island en 1913 al debate histórico sobre quién debe controlar la emisión monetaria.",
+      "exploreQuestions": [
+        "¿Qué posturas defendieron Jefferson, Jackson y Lincoln frente a la banca privada?",
+        "¿Cómo generan ciclos de expansión y crisis los mecanismos de crédito?"
+      ],
+      "tags": [
+        "economia",
+        "historia",
+        "finanzas"
+      ]
+    },
+    {
+      "id": "familia-sackler",
+      "categoryId": "para-pensar",
+      "subsectorId": "sub-historia-poder",
+      "shortLabel": "CASO SACKLER",
+      "title": "La oscura historia de los Sackler y la epidemia de OxyContin",
+      "url": "https://www.youtube.com/watch?v=V9uHOSIefwo",
+      "hook": "¿Cómo logró una estrategia de marketing médico convencer al mundo de que un opioide potente no era adictivo?",
+      "teaser": "El auge y caída de Purdue Pharma: un caso límite sobre ética corporativa, publicidad disfrazada de ciencia y más de medio millón de vidas perdidas.",
+      "exploreQuestions": [
+        "¿Cómo revolucionó Arthur Sackler la promoción farmacéutica directa a médicos?",
+        "¿Qué consecuencias legales y culturales desencadenaron los juicios?"
+      ],
+      "tags": [
+        "etica",
+        "historia",
+        "salud"
+      ]
+    }
+  ],
+  "crossLinks": [
+    {
+      "source": "arsat-1",
+      "target": "starlink-phased-array",
+      "label": "Órbita GEO (36.000 km) vs LEO (500 km)"
+    },
+    {
+      "source": "saocom-banda-l",
+      "target": "wifi-propagacion",
+      "label": "Longitud de onda y penetración de microondas"
+    },
+    {
+      "source": "exocet-integracion",
+      "target": "saocom-banda-l",
+      "label": "Sistemas de radar y detección"
+    },
+    {
+      "source": "ia-63-pampa-iii",
+      "target": "pulqui-ii",
+      "label": "Linaje aeronáutico de Córdoba"
+    },
+    {
+      "source": "capa-1-fisica",
+      "target": "fibra-doblar",
+      "label": "Degradación física de la señal"
+    },
+    {
+      "source": "mimo-wifi-5g",
+      "target": "redes-6g",
+      "label": "Evolución de arreglos multiantena"
+    },
+    {
+      "source": "ping-historia",
+      "target": "ping-vs-latencia",
+      "label": "Del origen del eco ICMP al diagnóstico actual"
+    },
+    {
+      "source": "atucha-ii-clase",
+      "target": "pilcaniyeu",
+      "label": "Soberanía tecnológica nuclear argentina"
+    },
+    {
+      "source": "edelstein-universo",
+      "target": "arsat-1",
+      "label": "Relatividad del tiempo en sistemas satelitales"
+    },
+    {
+      "source": "ojo-humano-vision",
+      "target": "grinberg-teoria-sintergica",
+      "label": "Cómo el cerebro construye la realidad percibida"
+    },
+    {
+      "source": "hernandez-energia-ia",
+      "target": "atucha-ii-clase",
+      "label": "Demanda energética de la IA vs energía nuclear"
+    },
+    {
+      "source": "maquinas-sentir",
+      "target": "mantaras-hype-ia",
+      "label": "Límites matemáticos y estadísticos de los LLMs"
+    },
+    {
+      "source": "dilema-redes-sociales",
+      "target": "reloj-mumford",
+      "label": "Del reloj industrial a la captura algorítmica del tiempo"
+    },
+    {
+      "source": "efecto-ferranti",
+      "target": "capa-1-fisica",
+      "label": "Física real de las líneas largas de transmisión"
+    },
+    {
+      "source": "kornblihtt-biologia",
+      "target": "milstein-anticuerpos",
+      "label": "Ciencia básica argentina con impacto global"
+    }
+  ],
+  "flightPlans": [
+    {
+      "id": "ruta-capa-fisica-espacio",
+      "name": "Del Cable al Espacio",
+      "description": "Recorré cómo viajan los datos desde un hilo de vidrio hasta constelaciones en órbita.",
+      "nodeIds": [
+        "capa-1-fisica",
+        "fibra-doblar",
+        "cables-submarinos",
+        "wifi-propagacion",
+        "starlink-phased-array",
+        "arsat-1"
+      ]
+    },
+    {
+      "id": "ruta-soberania-aeroespacial",
+      "name": "Alas y Órbita Argentina",
+      "description": "De los primeros jets en Córdoba a los satélites y lanzadores nacionales.",
+      "nodeIds": [
+        "pulqui-ii",
+        "cicare-vuelo-vertical",
+        "ia-63-pampa-iii",
+        "conae-cordoba",
+        "saocom-banda-l",
+        "tronador-ii"
+      ]
+    },
+    {
+      "id": "ruta-velocidad-inalambrica",
+      "name": "Domando el Espectro",
+      "description": "Entendé por qué tu señal vuela… o se frena en horas pico.",
+      "nodeIds": [
+        "wifi-propagacion",
+        "wifi-6-ofdma",
+        "mimo-wifi-5g",
+        "lte-plus",
+        "redes-6g",
+        "lora-chirps"
+      ]
+    },
+    {
+      "id": "ruta-limites-mente-ia",
+      "name": "Mente, Realidad e IA",
+      "description": "Cruzá percepción humana, filosofía de la computación y los verdaderos límites de la IA.",
+      "nodeIds": [
+        "ojo-humano-vision",
+        "grinberg-teoria-sintergica",
+        "mantaras-hype-ia",
+        "maquinas-sentir",
+        "dilema-redes-sociales"
+      ]
+    },
+    {
+      "id": "ruta-fisica-invisible",
+      "name": "Física que No Se Ve",
+      "description": "Del cobre que frena imanes a la relatividad que calibra tu GPS y las ondas WiFi.",
+      "nodeIds": [
+        "corrientes-foucault",
+        "usbc-negociacion",
+        "wifi-propagacion",
+        "edelstein-universo",
+        "levitacion-cuantica"
+      ]
+    }
+  ]
+}

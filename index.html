@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicación de Datos // Flight Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/cockpit.css">
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+</head>
+<body>
+    <div class="cockpit-shell">
+        <div class="cockpit-bezel">
+            <!-- 6 Recessed Bezel Screws -->
+            <span class="bezel-screw screw-tl" aria-hidden="true"></span>
+            <span class="bezel-screw screw-tc" aria-hidden="true"></span>
+            <span class="bezel-screw screw-tr" aria-hidden="true"></span>
+            <span class="bezel-screw screw-bl" aria-hidden="true"></span>
+            <span class="bezel-screw screw-bc" aria-hidden="true"></span>
+            <span class="bezel-screw screw-br" aria-hidden="true"></span>
+
+            <!-- Top Telemetry & Command Bar -->
+            <header class="telemetry-bar" role="banner">
+                <div class="brand-title">
+                    <span class="brand-main">COMUNICACION DE DATOS</span>
+                    <span class="brand-sep">//</span>
+                    <span class="brand-sub">FLIGHT DECK</span>
+                </div>
+
+                <div class="telemetry-controls">
+                    <div class="search-wrap">
+                        <input
+                            type="search"
+                            id="search-input"
+                            class="search-input"
+                            placeholder="Search"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Buscar tema o etiqueta"
+                        >
+                        <span id="search-status" class="search-status" aria-live="polite"></span>
+                    </div>
+
+                    <div class="flight-plans-wrap">
+                        <button
+                            type="button"
+                            id="flight-plans-btn"
+                            class="pill-btn"
+                            aria-expanded="false"
+                            aria-haspopup="true"
+                        >
+                            PLANES DE VUELO
+                        </button>
+                        <div id="flight-plans-menu" class="flight-plans-menu hidden" role="menu">
+                            <div class="menu-header">RUTAS GUIADAS</div>
+                            <div id="flight-plans-list" class="menu-list"></div>
+                            <button type="button" id="clear-flight-plan-btn" class="menu-clear-btn hidden">
+                                DESACTIVAR RUTA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="telemetry-readout" aria-live="polite">
+                    <span class="tel-item">ALT <strong id="tel-alt">0 FT</strong></span>
+                    <span class="tel-sep">|</span>
+                    <span class="tel-item">EXPLORADOS <strong id="tel-explored">0/0</strong></span>
+                    <span class="tel-sep">|</span>
+                    <span class="tel-item">RANGO: <strong id="tel-rank" class="tel-rank">CADETE</strong></span>
+                </div>
+            </header>
+
+            <!-- Amber Error Banner (shown only on data fetch/runtime error) -->
+            <div id="system-alert" class="system-alert hidden" role="alert"></div>
+
+            <!-- Rank Promotion Toast (3s auto-hide) -->
+            <div id="rank-toast" class="rank-toast hidden" role="status" aria-live="polite"></div>
+
+            <!-- Mobile Cockpit Switch (< 900px) -->
+            <nav id="mobile-switch" class="mobile-switch" aria-label="Selector de pantalla de cabina">
+                <button type="button" class="switch-btn active" data-view="nd">
+                    [ ND - RADAR ]
+                </button>
+                <button type="button" class="switch-btn" data-view="pfd">
+                    [ PFD - INFO ]
+                    <span id="mobile-node-badge" class="mobile-badge hidden"></span>
+                </button>
+            </nav>
+
+            <!-- Split Displays Container -->
+            <main id="flight-deck-main" class="deck-main mobile-view-nd">
+                <!-- Left Display: Navigation Display (ND) -->
+                <section id="nd-panel" class="display-frame nd-frame" aria-label="Navigation Display">
+                    <div class="oled-screen nd-screen">
+                        <!-- Non-interactive World-Space SVG Radar Backdrop (1:1 synced with Cytoscape) -->
+                        <svg
+                            id="radar-bg"
+                            class="radar-backdrop"
+                            aria-hidden="true"
+                        >
+                            <g id="radar-world"></g>
+                        </svg>
+
+                        <!-- Active Flight Plan HUD Pill -->
+                        <div id="active-plan-hud" class="active-plan-hud hidden">
+                            <span class="plan-dot"></span>
+                            <span id="active-plan-name" class="plan-name"></span>
+                            <button type="button" id="hud-clear-plan" class="hud-close" title="Desactivar plan de vuelo">
+                                &times;
+                            </button>
+                        </div>
+
+                        <!-- Cytoscape Graph Mount -->
+                        <div id="cy" class="cy-canvas"></div>
+
+                        <!-- Avionic Hover HUD Tooltip -->
+                        <div id="radar-hud-tooltip" class="radar-hud-tooltip hidden" aria-hidden="true"></div>
+
+                        <!-- Discrete Zoom Controls -->
+                        <div class="zoom-controls" aria-label="Controles de zoom del radar">
+                            <button type="button" id="zoom-in-btn" class="zoom-btn" title="Acercar">+</button>
+                            <button type="button" id="zoom-out-btn" class="zoom-btn" title="Alejar">&minus;</button>
+                            <button type="button" id="zoom-reset-btn" class="zoom-btn" title="Restablecer vista">&#8982;</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Display: Primary Flight Display (PFD) -->
+                <section id="pfd-panel" class="display-frame pfd-frame" aria-label="Primary Flight Display">
+                    <div class="oled-screen pfd-screen">
+                        <div id="pfd-content" class="pfd-content"></div>
+                        <div id="pfd-altimeter" class="pfd-altimeter" aria-label="Altímetro de progreso"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
