@@ -1,11 +1,5 @@
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-export const RADAR_RADII = {
-    category: 250,
-    subsector: 520,
-    video: 800,
-    compass: 930
-};
+const RING_STEP = 260;
 
 /**
  * Escapes HTML special characters for safe tooltip rendering.
@@ -28,24 +22,22 @@ function createSvgEl(tag, attrs = {}) {
 }
 
 /**
- * Draws the world-space radar rings, central crosshair, and 360-degree compass
- * centered at (0, 0) inside #radar-world.
+ * Draws dynamic world-space radar rings centered at (0, 0) inside #radar-world
+ * for levels 1..maxDepth plus a 360-degree outer compass ring.
  */
-export function renderRadarCompass(worldEl) {
+export function renderRadarCompass(worldEl, maxDepth = 3, maxNodeRadius = 0) {
     if (!worldEl) return;
     worldEl.innerHTML = '';
 
-    const rCat = RADAR_RADII.category;
-    const rSub = RADAR_RADII.subsector;
-    const rVid = RADAR_RADII.video;
-    const rComp = RADAR_RADII.compass;
+    const effectiveDepth = Math.max(3, maxDepth);
+    const rOuterRing = Math.max(effectiveDepth * RING_STEP + 140, maxNodeRadius + 100);
 
     // Subtle central X/Y crosshair axes
     worldEl.appendChild(
         createSvgEl('line', {
-            x1: -rComp,
+            x1: -rOuterRing,
             y1: 0,
-            x2: rComp,
+            x2: rOuterRing,
             y2: 0,
             stroke: 'rgba(0, 255, 102, 0.18)',
             'stroke-width': 1,
@@ -55,49 +47,59 @@ export function renderRadarCompass(worldEl) {
     worldEl.appendChild(
         createSvgEl('line', {
             x1: 0,
-            y1: -rComp,
+            y1: -rOuterRing,
             x2: 0,
-            y2: rComp,
+            y2: rOuterRing,
             stroke: 'rgba(0, 255, 102, 0.18)',
             'stroke-width': 1,
             'vector-effect': 'non-scaling-stroke'
         })
     );
 
-    // Concentric rings aligned with Category, Subsector, and Video radii
-    const rings = [
-        { r: rCat, stroke: 'rgba(0, 255, 102, 0.28)', dash: '' },
-        { r: rSub, stroke: 'rgba(0, 255, 102, 0.22)', dash: '4 6' },
-        { r: rVid, stroke: 'rgba(0, 255, 102, 0.18)', dash: '4 8' },
-        { r: rComp, stroke: 'rgba(230, 237, 243, 0.45)', dash: '' }
-    ];
-
-    rings.forEach(({ r, stroke, dash }) => {
+    // Dynamic concentric rings for each depth level 1..effectiveDepth
+    for (let d = 1; d <= effectiveDepth; d++) {
+        const r = d * RING_STEP;
+        const opacity = d === 1 ? 0.28 : Math.max(0.14, 0.26 - d * 0.025);
         const attrs = {
             cx: 0,
             cy: 0,
             r,
             fill: 'none',
-            stroke,
+            stroke: `rgba(0, 255, 102, ${opacity.toFixed(2)})`,
             'stroke-width': 1.1,
             'vector-effect': 'non-scaling-stroke'
         };
-        if (dash) attrs['stroke-dasharray'] = dash;
+        if (d > 1) {
+            attrs['stroke-dasharray'] = d % 2 === 0 ? '4 6' : '4 8';
+        }
         worldEl.appendChild(createSvgEl('circle', attrs));
-    });
+    }
+
+    // Outer 360-degree compass ring
+    worldEl.appendChild(
+        createSvgEl('circle', {
+            cx: 0,
+            cy: 0,
+            r: rOuterRing,
+            fill: 'none',
+            stroke: 'rgba(230, 237, 243, 0.45)',
+            'stroke-width': 1.2,
+            'vector-effect': 'non-scaling-stroke'
+        })
+    );
 
     // 360-degree compass ticks every 5° (major every 30°)
     for (let deg = 0; deg < 360; deg += 5) {
         const isMajor = deg % 30 === 0;
         const rad = ((deg - 90) * Math.PI) / 180;
-        const innerR = isMajor ? rComp - 22 : rComp - 10;
+        const innerR = isMajor ? rOuterRing - 24 : rOuterRing - 11;
 
         worldEl.appendChild(
             createSvgEl('line', {
                 x1: (innerR * Math.cos(rad)).toFixed(1),
                 y1: (innerR * Math.sin(rad)).toFixed(1),
-                x2: (rComp * Math.cos(rad)).toFixed(1),
-                y2: (rComp * Math.sin(rad)).toFixed(1),
+                x2: (rOuterRing * Math.cos(rad)).toFixed(1),
+                y2: (rOuterRing * Math.sin(rad)).toFixed(1),
                 stroke: isMajor ? 'rgba(235, 242, 248, 0.85)' : 'rgba(235, 242, 248, 0.36)',
                 'stroke-width': isMajor ? 1.5 : 1,
                 'vector-effect': 'non-scaling-stroke'
@@ -112,7 +114,7 @@ export function renderRadarCompass(worldEl) {
         { deg: 180, text: '180' },
         { deg: 270, text: '270' }
     ];
-    const labelR = rComp + 32;
+    const labelR = rOuterRing + 34;
     headings.forEach(({ deg, text }) => {
         const rad = ((deg - 90) * Math.PI) / 180;
         const label = createSvgEl('text', {
@@ -127,18 +129,16 @@ export function renderRadarCompass(worldEl) {
     // White lubber triangle at 000°
     worldEl.appendChild(
         createSvgEl('polygon', {
-            points: `-8,${-rComp - 12} 8,${-rComp - 12} 0,${-rComp + 2}`,
+            points: `-8,${-rOuterRing - 12} 8,${-rOuterRing - 12} 0,${-rOuterRing + 2}`,
             fill: '#e6edf3'
         })
     );
+
+    return rOuterRing;
 }
 
 /**
- * Builds the 3-level hybrid graph aligned with RADAR_RADII:
- * Level 0: central hub at (0, 0)
- * Level 1: N categories equispaced in 360° on Ring 1 (R = 250)
- * Level 2: subsectors on Ring 2 (R = 520) within each category's angular wedge
- * Level 3: video nodes on Ring 3 (R = 800, or 755/845 staggered for 7-10 nodes)
+ * Builds an N-level recursive radial tree from hub -> categories -> branches* -> nodes.
  */
 function buildGraphElements(data) {
     const hub = data.hub || {
@@ -147,26 +147,54 @@ function buildGraphElements(data) {
         hoverText: ''
     };
     const categories = data.categories || [];
-    const subsectors = data.subsectors || [];
+    const branches = data.branches || [];
     const nodes = data.nodes || [];
     const crossLinks = data.crossLinks || [];
 
     const catMap = new Map(categories.map((c) => [c.id, c]));
-    const subsByCat = new Map(categories.map((c) => [c.id, []]));
-    for (const sub of subsectors) {
-        if (subsByCat.has(sub.categoryId)) {
-            subsByCat.get(sub.categoryId).push(sub);
-        }
+
+    // Tree indexing: parentGraphId -> child branch objects / video objects
+    const childBranchesByParent = new Map();
+    const childVideosByParent = new Map();
+    const parentGraphIdMap = new Map(); // graphId -> parentGraphId
+
+    const pushMap = (map, key, val) => {
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(val);
+    };
+
+    for (const br of branches) {
+        const parentGraphId = catMap.has(br.parentId) ? `cat-${br.parentId}` : br.parentId;
+        pushMap(childBranchesByParent, parentGraphId, br);
+        parentGraphIdMap.set(br.id, parentGraphId);
     }
 
-    const nodesBySub = new Map(subsectors.map((s) => [s.id, []]));
     for (const n of nodes) {
-        if (nodesBySub.has(n.subsectorId)) {
-            nodesBySub.get(n.subsectorId).push(n);
+        const rawParent = n.parentId || n.categoryId;
+        const parentGraphId = catMap.has(rawParent) ? `cat-${rawParent}` : rawParent;
+        pushMap(childVideosByParent, parentGraphId, n);
+        parentGraphIdMap.set(n.id, parentGraphId);
+    }
+
+    // Precompute recursive video count for any category/branch graphId
+    const videoCountMemo = new Map();
+    function getRecursiveVideoCount(graphId) {
+        if (videoCountMemo.has(graphId)) return videoCountMemo.get(graphId);
+        let total = (childVideosByParent.get(graphId) || []).length;
+        for (const subBr of childBranchesByParent.get(graphId) || []) {
+            total += getRecursiveVideoCount(subBr.id);
         }
+        videoCountMemo.set(graphId, total);
+        return total;
     }
 
     const elements = [];
+    const childrenGraphIds = new Map(); // parentGraphId -> string[] of direct child graph IDs
+
+    const registerChild = (parentId, childId) => {
+        if (!childrenGraphIds.has(parentId)) childrenGraphIds.set(parentId, []);
+        childrenGraphIds.get(parentId).push(childId);
+    };
 
     // Level 0: Central Hub locked at (0, 0)
     elements.push({
@@ -174,6 +202,8 @@ function buildGraphElements(data) {
         data: {
             id: hub.id,
             type: 'central-hub',
+            depth: 0,
+            radius: 0,
             label: hub.shortLabel || 'TORRE // BRIEFING',
             color: '#FFB300',
             hoverTitle: hub.shortLabel || 'TORRE // BRIEFING',
@@ -187,31 +217,194 @@ function buildGraphElements(data) {
         classes: 'central-hub selected'
     });
 
-    // Level 1: N Categories equispaced in 360° on Ring 1
+    // Recursive layout builder for branches and leaf videos within inherited wedge
+    function layoutDescendants(parentGraphId, parentX, parentY, depth, wedgeStart, wedgeEnd, catColor) {
+        const subBranches = childBranchesByParent.get(parentGraphId) || [];
+        const leafVideos = childVideosByParent.get(parentGraphId) || [];
+
+        const wedgeSpan = wedgeEnd - wedgeStart;
+        const nominalRadius = depth * RING_STEP;
+
+        // Place direct sub-branches first (equispaced inside wedge)
+        if (subBranches.length > 0) {
+            const count = subBranches.length;
+            const minBranchArc = 112;
+            const usableSpan = Math.min(wedgeSpan * 0.86, Math.max(wedgeSpan * 0.72, ((count - 1) * minBranchArc) / nominalRadius));
+            const effRadius =
+                count > 1 && usableSpan > wedgeSpan * 0.92
+                    ? Math.round((count - 1) * minBranchArc / Math.max(wedgeSpan * 0.86, 0.25))
+                    : nominalRadius;
+
+            const start = (wedgeStart + wedgeEnd) / 2 - usableSpan / 2;
+            const step = count > 1 ? usableSpan / (count - 1) : 0;
+            const childWedgeHalf = count > 1 ? Math.max(step * 0.48, wedgeSpan / (count * 2)) : wedgeSpan * 0.48;
+
+            subBranches.forEach((br, idx) => {
+                const angle = count === 1 ? (wedgeStart + wedgeEnd) / 2 : start + idx * step;
+                const homeX = Math.round(effRadius * Math.cos(angle));
+                const homeY = Math.round(effRadius * Math.sin(angle));
+
+                const directSubs = (childBranchesByParent.get(br.id) || []).length;
+                const totalVids = getRecursiveVideoCount(br.id);
+                const countBadge =
+                    directSubs > 0 ? `(${directSubs} SUBRAMAS)` : `(${totalVids})`;
+                const hoverMeta =
+                    directSubs > 0
+                        ? `${directSubs} SUBRAMAS · ${totalVids} VIDEOS`
+                        : `${totalVids} ${totalVids === 1 ? 'VIDEO' : 'VIDEOS'}`;
+
+                registerChild(parentGraphId, br.id);
+
+                elements.push({
+                    group: 'nodes',
+                    data: {
+                        id: br.id,
+                        type: 'branch',
+                        categoryId: br.categoryId,
+                        parentGraphId,
+                        depth,
+                        radius: effRadius,
+                        label: `${br.label}\n${countBadge}`,
+                        baseLabel: br.label,
+                        color: catColor,
+                        hoverTitle: br.label,
+                        hoverMeta,
+                        hoverText: br.hoverText || '',
+                        homeX,
+                        homeY,
+                        parentX,
+                        parentY
+                    },
+                    position: { x: parentX, y: parentY },
+                    classes: 'branch-node collapsed-hidden'
+                });
+
+                elements.push({
+                    group: 'edges',
+                    data: {
+                        id: `edge-${parentGraphId}-${br.id}`,
+                        source: parentGraphId,
+                        target: br.id,
+                        color: catColor
+                    },
+                    classes: 'branch-edge'
+                });
+
+                layoutDescendants(
+                    br.id,
+                    homeX,
+                    homeY,
+                    depth + 1,
+                    angle - childWedgeHalf,
+                    angle + childWedgeHalf,
+                    catColor
+                );
+            });
+        }
+
+        // Place direct leaf video nodes (staggered 2-tier if > 4 inside narrow wedge to guarantee 0 overlaps)
+        if (leafVideos.length > 0) {
+            const vidCount = leafVideos.length;
+            const useTwoTiers = vidCount > 4;
+            const innerCount = useTwoTiers ? Math.ceil(vidCount / 2) : vidCount;
+            const outerCount = vidCount - innerCount;
+
+            const minVidSpacing = 82;
+            const maxTierCount = Math.max(innerCount, outerCount);
+            const neededArc = (maxTierCount - 1) * minVidSpacing;
+            const minSafeSpan = Math.max(wedgeSpan * 0.9, 0.36);
+
+            // Bump radius slightly if wedge is narrow so 0 labels ever collide
+            const baseR = Math.max(nominalRadius, Math.round(neededArc / minSafeSpan));
+            const r1 = useTwoTiers ? baseR - 42 : baseR;
+            const r2 = baseR + 48;
+
+            const centerAngle = (wedgeStart + wedgeEnd) / 2;
+            const span1 = innerCount <= 1 ? 0 : Math.min(Math.max(minSafeSpan, neededArc / r1), Math.PI * 0.55);
+            const span2 = outerCount <= 1 ? 0 : Math.min(Math.max(minSafeSpan * 0.92, ((outerCount - 1) * minVidSpacing) / r2), Math.PI * 0.52);
+
+            leafVideos.forEach((node, vIdx) => {
+                let vAngle;
+                let vRadius;
+
+                if (vIdx < innerCount) {
+                    const start = centerAngle - span1 / 2;
+                    const step = innerCount > 1 ? span1 / (innerCount - 1) : 0;
+                    vAngle = innerCount === 1 ? centerAngle : start + vIdx * step;
+                    vRadius = r1;
+                } else {
+                    const oIdx = vIdx - innerCount;
+                    const start = centerAngle - span2 / 2;
+                    const step = outerCount > 1 ? span2 / (outerCount - 1) : 0;
+                    vAngle = outerCount === 1 ? centerAngle : start + oIdx * step;
+                    vRadius = r2;
+                }
+
+                const homeX = Math.round(vRadius * Math.cos(vAngle));
+                const homeY = Math.round(vRadius * Math.sin(vAngle));
+
+                registerChild(parentGraphId, node.id);
+
+                elements.push({
+                    group: 'nodes',
+                    data: {
+                        id: node.id,
+                        type: 'topic',
+                        categoryId: node.categoryId,
+                        parentGraphId,
+                        depth,
+                        radius: vRadius,
+                        label: node.shortLabel || node.title,
+                        color: catMap.get(node.categoryId)?.color || catColor,
+                        homeX,
+                        homeY,
+                        parentX,
+                        parentY
+                    },
+                    position: { x: parentX, y: parentY },
+                    classes: 'topic-node collapsed-hidden'
+                });
+
+                elements.push({
+                    group: 'edges',
+                    data: {
+                        id: `edge-${parentGraphId}-${node.id}`,
+                        source: parentGraphId,
+                        target: node.id,
+                        color: catColor
+                    },
+                    classes: 'video-edge'
+                });
+            });
+        }
+    }
+
+    // Level 1: N Categories equispaced in 360° on Ring 1 (R = RING_STEP)
     const catCount = Math.max(categories.length, 1);
     const catWedgeRad = (2 * Math.PI) / catCount;
 
     categories.forEach((cat, catIdx) => {
+        const catGraphId = `cat-${cat.id}`;
         const catAngle = -Math.PI / 2 + catIdx * catWedgeRad;
-        const catX = Math.round(RADAR_RADII.category * Math.cos(catAngle));
-        const catY = Math.round(RADAR_RADII.category * Math.sin(catAngle));
+        const catX = Math.round(RING_STEP * Math.cos(catAngle));
+        const catY = Math.round(RING_STEP * Math.sin(catAngle));
 
-        const catSubs = subsByCat.get(cat.id) || [];
-        const catVideoCount = catSubs.reduce((acc, s) => acc + (nodesBySub.get(s.id)?.length || 0), 0);
+        const directBranches = (childBranchesByParent.get(catGraphId) || []).length;
+        const totalVideos = getRecursiveVideoCount(catGraphId);
 
         elements.push({
             group: 'nodes',
             data: {
-                id: `cat-${cat.id}`,
+                id: catGraphId,
                 type: 'category',
                 categoryId: cat.id,
-                label: `${cat.label}\n(${catSubs.length} SECTORES)`,
+                depth: 1,
+                radius: RING_STEP,
+                label: `${cat.label}\n(${directBranches} RAMAS)`,
                 baseLabel: cat.label,
                 color: cat.color,
-                subCount: catSubs.length,
-                videoCount: catVideoCount,
                 hoverTitle: cat.label,
-                hoverMeta: `${catSubs.length} SUB-SECTORES · ${catVideoCount} VIDEOS`,
+                hoverMeta: `${directBranches} RAMAS · ${totalVideos} VIDEOS`,
                 hoverText: cat.hoverText || cat.description || '',
                 homeX: catX,
                 homeY: catY
@@ -225,118 +418,21 @@ function buildGraphElements(data) {
             data: {
                 id: `edge-hub-${cat.id}`,
                 source: hub.id,
-                target: `cat-${cat.id}`,
+                target: catGraphId,
                 color: cat.color
             },
             classes: 'hub-cat-edge'
         });
 
-        // Level 2: Subsectors on Ring 2 within this category's angular wedge
-        const subCount = catSubs.length;
-        const maxWedgeUse = Math.min(catWedgeRad * 0.76, ((subCount - 1) * 18 * Math.PI) / 180);
-        const subStart = catAngle - maxWedgeUse / 2;
-        const subStep = subCount > 1 ? maxWedgeUse / (subCount - 1) : 0;
-
-        catSubs.forEach((sub, subIdx) => {
-            const subAngle = subStart + subIdx * subStep;
-            const subX = Math.round(RADAR_RADII.subsector * Math.cos(subAngle));
-            const subY = Math.round(RADAR_RADII.subsector * Math.sin(subAngle));
-            const subVideos = nodesBySub.get(sub.id) || [];
-
-            elements.push({
-                group: 'nodes',
-                data: {
-                    id: sub.id,
-                    type: 'subsector',
-                    categoryId: cat.id,
-                    label: `${sub.label}\n(${subVideos.length})`,
-                    baseLabel: sub.label,
-                    color: cat.color,
-                    videoCount: subVideos.length,
-                    hoverTitle: sub.label,
-                    hoverMeta: `${subVideos.length} ${subVideos.length === 1 ? 'VIDEO' : 'VIDEOS'} · ${cat.label}`,
-                    hoverText: sub.hoverText || '',
-                    homeX: subX,
-                    homeY: subY,
-                    parentX: catX,
-                    parentY: catY
-                },
-                position: { x: catX, y: catY },
-                classes: 'subsector-node collapsed-hidden'
-            });
-
-            elements.push({
-                group: 'edges',
-                data: {
-                    id: `edge-cat-${cat.id}-${sub.id}`,
-                    source: `cat-${cat.id}`,
-                    target: sub.id,
-                    color: cat.color
-                },
-                classes: 'cat-sub-edge'
-            });
-
-            // Level 3: Videos centered on Ring 3 (R = 800; staggered 755/845 if > 6 videos)
-            const vidCount = subVideos.length;
-            const useTwoTiers = vidCount > 6;
-            const innerCount = useTwoTiers ? Math.ceil(vidCount / 2) : vidCount;
-            const outerCount = vidCount - innerCount;
-
-            const spanRad1 =
-                innerCount <= 1 ? 0 : (Math.min(46, (innerCount - 1) * 10) * Math.PI) / 180;
-            const spanRad2 =
-                outerCount <= 1 ? 0 : (Math.min(42, (outerCount - 1) * 10) * Math.PI) / 180;
-
-            subVideos.forEach((node, vIdx) => {
-                let vAngle;
-                let vRadius;
-
-                if (vIdx < innerCount) {
-                    const start = subAngle - spanRad1 / 2;
-                    const step = innerCount > 1 ? spanRad1 / (innerCount - 1) : 0;
-                    vAngle = start + vIdx * step;
-                    vRadius = useTwoTiers ? RADAR_RADII.video - 45 : RADAR_RADII.video;
-                } else {
-                    const oIdx = vIdx - innerCount;
-                    const start = subAngle - spanRad2 / 2;
-                    const step = outerCount > 1 ? spanRad2 / (outerCount - 1) : 0;
-                    vAngle = start + oIdx * step;
-                    vRadius = RADAR_RADII.video + 48;
-                }
-
-                const homeX = Math.round(vRadius * Math.cos(vAngle));
-                const homeY = Math.round(vRadius * Math.sin(vAngle));
-
-                elements.push({
-                    group: 'nodes',
-                    data: {
-                        id: node.id,
-                        type: 'topic',
-                        categoryId: cat.id,
-                        subsectorId: sub.id,
-                        label: node.shortLabel || node.title,
-                        color: catMap.get(node.categoryId)?.color || cat.color,
-                        homeX,
-                        homeY,
-                        parentX: subX,
-                        parentY: subY
-                    },
-                    position: { x: subX, y: subY },
-                    classes: 'topic-node collapsed-hidden'
-                });
-
-                elements.push({
-                    group: 'edges',
-                    data: {
-                        id: `edge-sub-${sub.id}-${node.id}`,
-                        source: sub.id,
-                        target: node.id,
-                        color: cat.color
-                    },
-                    classes: 'sub-vid-edge'
-                });
-            });
-        });
+        layoutDescendants(
+            catGraphId,
+            catX,
+            catY,
+            2,
+            catAngle - catWedgeRad / 2,
+            catAngle + catWedgeRad / 2,
+            cat.color
+        );
     });
 
     crossLinks.forEach((link, idx) => {
@@ -356,12 +452,12 @@ function buildGraphElements(data) {
         });
     });
 
-    return elements;
+    return { elements, childrenGraphIds, parentGraphIdMap };
 }
 
 /**
- * Initializes the 3-level Cytoscape Navigation Display (ND) radar graph
- * with 1:1 world-space SVG radar synchronization and HUD hover tooltips.
+ * Initializes the recursive N-level Cytoscape Navigation Display (ND) radar graph
+ * with dynamic world-space SVG radar rings and HUD hover tooltips.
  */
 export function createRadarGraph(containerEl, data, callbacks = {}) {
     if (typeof window.cytoscape !== 'function') {
@@ -369,10 +465,15 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
     }
 
     const hubId = data.hub?.id || 'central-briefing';
-    const elements = buildGraphElements(data);
-    const expandedCategories = new Set();
-    const expandedSubsectors = new Set();
+    const { elements, childrenGraphIds, parentGraphIdMap } = buildGraphElements(data);
+    const expandedIds = new Set();
     let selectedNodeId = hubId;
+    let currentOuterRadius = 3 * RING_STEP + 140;
+    let isFlightPlanActive = false;
+    let activePlanNodes = [];
+    let lastRenderedDepth = 0;
+    let lastRenderedOuterRadius = 0;
+    let radarRafPending = false;
 
     const tooltipEl = document.getElementById('radar-hud-tooltip');
     const radarWorldEl = document.getElementById('radar-world');
@@ -385,7 +486,7 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             name: 'preset',
             fit: false
         },
-        minZoom: 0.22,
+        minZoom: 0.16,
         maxZoom: 2.2,
         wheelSensitivity: 0.22,
         boxSelectionEnabled: false,
@@ -430,11 +531,11 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                 selector: 'node.category-node',
                 style: {
                     'shape': 'ellipse',
-                    'width': 108,
-                    'height': 108,
+                    'width': 112,
+                    'height': 112,
                     'background-color': 'data(color)',
                     'background-opacity': 0.14,
-                    'border-width': 2.4,
+                    'border-width': 2.8,
                     'border-color': 'data(color)',
                     'shadow-blur': 22,
                     'shadow-color': 'data(color)',
@@ -446,7 +547,7 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                     'text-valign': 'center',
                     'text-halign': 'center',
                     'text-wrap': 'wrap',
-                    'text-max-width': 90,
+                    'text-max-width': 92,
                     'line-height': 1.2,
                     'overlay-opacity': 0
                 }
@@ -454,18 +555,18 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             {
                 selector: 'node.category-node.expanded',
                 style: {
-                    'background-opacity': 0.22,
-                    'border-width': 3.2,
+                    'background-opacity': 0.24,
+                    'border-width': 3.5,
                     'shadow-blur': 28,
                     'shadow-opacity': 0.92
                 }
             },
             {
-                selector: 'node.subsector-node',
+                selector: 'node.branch-node',
                 style: {
                     'shape': 'ellipse',
-                    'width': 86,
-                    'height': 86,
+                    'width': 88,
+                    'height': 88,
                     'background-color': '#060c12',
                     'background-opacity': 0.94,
                     'border-width': 2,
@@ -481,13 +582,13 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                     'text-valign': 'center',
                     'text-halign': 'center',
                     'text-wrap': 'wrap',
-                    'text-max-width': 72,
+                    'text-max-width': 74,
                     'line-height': 1.15,
                     'overlay-opacity': 0
                 }
             },
             {
-                selector: 'node.subsector-node.expanded',
+                selector: 'node.branch-node.expanded',
                 style: {
                     'border-style': 'solid',
                     'border-width': 2.8,
@@ -577,6 +678,12 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                 }
             },
             {
+                selector: '.flight-plan-hidden',
+                style: {
+                    'display': 'none'
+                }
+            },
+            {
                 selector: 'edge.hub-cat-edge',
                 style: {
                     'width': 2.2,
@@ -587,7 +694,7 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                 }
             },
             {
-                selector: 'edge.cat-sub-edge',
+                selector: 'edge.branch-edge',
                 style: {
                     'width': 1.8,
                     'line-color': 'data(color)',
@@ -597,7 +704,7 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                 }
             },
             {
-                selector: 'edge.sub-vid-edge',
+                selector: 'edge.video-edge',
                 style: {
                     'width': 1.3,
                     'line-color': 'data(color)',
@@ -639,15 +746,58 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         ]
     });
 
-    // 1:1 World-Space SVG Radar Sync
-    function syncRadar() {
+    // 1:1 World-Space SVG Radar Sync (rAF-throttled, transform-only)
+    function applyRadarTransform() {
         if (!radarWorldEl) return;
         const pan = cy.pan();
         const zoom = cy.zoom();
         radarWorldEl.setAttribute('transform', `translate(${pan.x}, ${pan.y}) scale(${zoom})`);
     }
 
-    cy.on('pan zoom resize render', syncRadar);
+    function syncRadar() {
+        if (radarRafPending || !radarWorldEl) return;
+        radarRafPending = true;
+        requestAnimationFrame(() => {
+            radarRafPending = false;
+            applyRadarTransform();
+        });
+    }
+
+    function updateDynamicRadarRings() {
+        let maxDepth = 1;
+        let maxRadius = RING_STEP;
+        cy.nodes().forEach((n) => {
+            const pId = n.data('parentGraphId');
+            const isTargetVisible = !n.hasClass('flight-plan-hidden') && (!pId || expandedIds.has(pId));
+            if (!isTargetVisible) return;
+            const d = n.data('depth') || 0;
+            const r = n.data('radius') || 0;
+            if (d > maxDepth) maxDepth = d;
+            if (r > maxRadius) maxRadius = r;
+        });
+
+        const effectiveDepth = Math.max(3, maxDepth);
+        const targetOuter = Math.max(effectiveDepth * RING_STEP + 140, maxRadius + 100);
+        if (effectiveDepth === lastRenderedDepth && targetOuter === lastRenderedOuterRadius) {
+            return;
+        }
+
+        lastRenderedDepth = effectiveDepth;
+        lastRenderedOuterRadius = targetOuter;
+
+        if (radarWorldEl) {
+            radarWorldEl.style.opacity = '0.35';
+            currentOuterRadius = renderRadarCompass(radarWorldEl, effectiveDepth, maxRadius) || currentOuterRadius;
+            requestAnimationFrame(() => {
+                radarWorldEl.style.opacity = '1';
+            });
+        } else {
+            currentOuterRadius = renderRadarCompass(radarWorldEl, effectiveDepth, maxRadius) || currentOuterRadius;
+        }
+    }
+
+    cy.on('pan zoom resize', syncRadar);
+    cy.on('grab', () => cy.stop(false));
 
     // HUD Tooltip helpers
     function hideTooltip() {
@@ -698,12 +848,13 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         const targetNodes = (eles && !eles.empty() ? eles : cy.elements(':visible')).nodes();
         if (targetNodes.empty()) return 1;
 
-        let maxAbsX = RADAR_RADII.category + 70;
-        let maxAbsY = RADAR_RADII.category + 70;
+        let maxAbsX = RING_STEP + 75;
+        let maxAbsY = RING_STEP + 75;
 
-        if (expandedSubsectors.size > 0) {
-            maxAbsX = Math.max(maxAbsX, RADAR_RADII.compass + 44);
-            maxAbsY = Math.max(maxAbsY, RADAR_RADII.compass + 44);
+        if (expandedIds.size > 0) {
+            const outerExtent = currentOuterRadius + 46;
+            maxAbsX = Math.max(maxAbsX, outerExtent);
+            maxAbsY = Math.max(maxAbsY, outerExtent);
         }
 
         targetNodes.forEach((n) => {
@@ -718,24 +869,52 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         const availHalfW = Math.max(80, w / 2 - padding);
         const availHalfH = Math.max(80, h / 2 - padding);
         const rawZoom = Math.min(availHalfW / maxAbsX, availHalfH / maxAbsY);
-        const maxBalanced = expandedCategories.size === 0 && expandedSubsectors.size === 0 ? 1.0 : 1.1;
+        const maxBalanced = expandedIds.size === 0 ? 1.0 : 1.1;
 
         return Math.max(cy.minZoom(), Math.min(rawZoom, maxBalanced));
     }
 
     function fitElements(eles, duration = 280) {
+        if (isFlightPlanActive) {
+            const routeNodes = cy.collection(activePlanNodes.map((id) => cy.getElementById(id)));
+            const w = cy.width();
+            const h = cy.height();
+            if (w > 0 && h > 0 && !routeNodes.empty()) {
+                let maxAbsX = 120;
+                let maxAbsY = 120;
+                routeNodes.forEach((n) => {
+                    const p = n.position();
+                    maxAbsX = Math.max(maxAbsX, Math.abs(p.x) + 60);
+                    maxAbsY = Math.max(maxAbsY, Math.abs(p.y) + 60);
+                });
+                const zoom = Math.max(
+                    cy.minZoom(),
+                    Math.min((w / 2 - 56) / maxAbsX, (h / 2 - 56) / maxAbsY, 1.05)
+                );
+                const pan = { x: w / 2, y: h / 2 };
+                cy.stop(true);
+                if (duration <= 0) {
+                    cy.viewport({ zoom, pan });
+                    syncRadar();
+                } else {
+                    cy.animate({ zoom, pan }, { duration, easing: 'ease-out-cubic' });
+                }
+            }
+            return;
+        }
+
         const w = cy.width();
         const h = cy.height();
         if (w <= 0 || h <= 0) return;
 
-        const padding = expandedCategories.size === 0 && expandedSubsectors.size === 0 ? 54 : 40;
+        const padding = expandedIds.size === 0 ? 54 : 38;
         const targetZoom = computeHubCenteredZoom(eles, padding);
         const targetPan = { x: w / 2, y: h / 2 };
 
         cy.stop(true);
         if (duration <= 0) {
             cy.viewport({ zoom: targetZoom, pan: targetPan });
-            syncRadar();
+            applyRadarTransform();
             return;
         }
         cy.animate(
@@ -744,180 +923,131 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         );
     }
 
-    // Center initial view on central-briefing showing all 5 categories comfortably
+    // Initial dynamic radar + centered view
+    updateDynamicRadarRings();
     fitElements(cy.elements(':visible'), 0);
 
-    function setSubsectorExpanded(subId, shouldExpand, animate = true, autoFit = true) {
-        const subNode = cy.getElementById(subId);
-        if (subNode.empty()) return;
+    function expandContainerNode(nodeId, animate = true, autoFit = true) {
+        const parentNode = cy.getElementById(nodeId);
+        if (parentNode.empty() || expandedIds.has(nodeId)) return;
 
-        const videos = cy.nodes(`node.topic-node[subsectorId="${subId}"]`);
-        const isExpanded = expandedSubsectors.has(subId);
-        if (shouldExpand === isExpanded) return;
+        const childIds = childrenGraphIds.get(nodeId) || [];
+        const childEles = cy.collection(childIds.map((id) => cy.getElementById(id)));
 
-        if (shouldExpand) {
-            expandedSubsectors.add(subId);
-            subNode.addClass('expanded');
+        expandedIds.add(nodeId);
+        parentNode.addClass('expanded');
 
-            const subPos = subNode.position();
-            if (animate && videos.length > 0) {
-                let remaining = videos.length;
-                videos.forEach((v) => {
-                    v.stop(true);
-                    v.position({ x: subPos.x, y: subPos.y });
-                    v.removeClass('collapsed-hidden');
-                    v.animate(
-                        { position: { x: v.data('homeX'), y: v.data('homeY') } },
-                        {
-                            duration: 260,
-                            easing: 'ease-out-cubic',
-                            complete: () => {
-                                remaining -= 1;
-                                if (remaining === 0 && autoFit) {
-                                    fitElements(cy.elements(':visible'), 280);
-                                }
-                            }
+        const parentPos = parentNode.position();
+        if (animate && !childEles.empty()) {
+            cy.stop(false);
+            childEles.forEach((child) => {
+                child.stop(true);
+                child.position({ x: parentPos.x, y: parentPos.y });
+                child.style('opacity', 0);
+                child.removeClass('collapsed-hidden');
+                child.animate(
+                    {
+                        position: { x: child.data('homeX'), y: child.data('homeY') },
+                        style: { opacity: 1 }
+                    },
+                    {
+                        duration: 220,
+                        easing: 'ease-out-cubic',
+                        complete: () => {
+                            child.removeStyle('opacity');
                         }
-                    );
-                });
-            } else {
-                videos.forEach((v) => {
-                    v.removeClass('collapsed-hidden');
-                    v.position({ x: v.data('homeX'), y: v.data('homeY') });
-                });
-                if (autoFit) fitElements(cy.elements(':visible'), 0);
-            }
+                    }
+                );
+            });
+            updateDynamicRadarRings();
+            if (autoFit) fitElements(cy.elements(':visible'), 240);
         } else {
-            expandedSubsectors.delete(subId);
-            subNode.removeClass('expanded');
-
-            const subPos = subNode.position();
-            if (animate && videos.length > 0) {
-                let remaining = videos.length;
-                videos.forEach((v) => {
-                    v.stop(true);
-                    v.animate(
-                        { position: { x: subPos.x, y: subPos.y } },
-                        {
-                            duration: 200,
-                            easing: 'ease-in-cubic',
-                            complete: () => {
-                                if (!expandedSubsectors.has(subId)) {
-                                    v.addClass('collapsed-hidden');
-                                }
-                                remaining -= 1;
-                                if (remaining === 0 && autoFit) {
-                                    fitElements(cy.elements(':visible'), 240);
-                                }
-                            }
-                        }
-                    );
-                });
-            } else {
-                videos.addClass('collapsed-hidden');
-                if (autoFit) fitElements(cy.elements(':visible'), 0);
-            }
+            childEles.forEach((child) => {
+                child.removeStyle('opacity');
+                child.removeClass('collapsed-hidden');
+                child.position({ x: child.data('homeX'), y: child.data('homeY') });
+            });
+            updateDynamicRadarRings();
+            if (autoFit) fitElements(cy.elements(':visible'), 0);
         }
     }
 
-    function setCategoryExpanded(categoryId, shouldExpand, animate = true, autoFit = true) {
-        const catNode = cy.getElementById(`cat-${categoryId}`);
-        if (catNode.empty()) return;
+    function collapseContainerNode(nodeId, animate = true, autoFit = true) {
+        const parentNode = cy.getElementById(nodeId);
+        if (parentNode.empty() || !expandedIds.has(nodeId)) return;
 
-        const subs = cy.nodes(`node.subsector-node[categoryId="${categoryId}"]`);
-        const isExpanded = expandedCategories.has(categoryId);
-        if (shouldExpand === isExpanded) return;
-
-        if (shouldExpand) {
-            expandedCategories.add(categoryId);
-            catNode.addClass('expanded');
-
-            const catPos = catNode.position();
-            if (animate && subs.length > 0) {
-                let remaining = subs.length;
-                subs.forEach((sub) => {
-                    sub.stop(true);
-                    sub.position({ x: catPos.x, y: catPos.y });
-                    sub.removeClass('collapsed-hidden');
-                    sub.animate(
-                        { position: { x: sub.data('homeX'), y: sub.data('homeY') } },
-                        {
-                            duration: 260,
-                            easing: 'ease-out-cubic',
-                            complete: () => {
-                                remaining -= 1;
-                                if (remaining === 0 && autoFit) {
-                                    fitElements(cy.elements(':visible'), 260);
-                                }
-                            }
-                        }
-                    );
-                });
-            } else {
-                subs.forEach((sub) => {
-                    sub.removeClass('collapsed-hidden');
-                    sub.position({ x: sub.data('homeX'), y: sub.data('homeY') });
-                });
-                if (autoFit) fitElements(cy.elements(':visible'), 0);
+        const childIds = childrenGraphIds.get(nodeId) || [];
+        // Recursively hide expanded descendant branches immediately
+        childIds.forEach((cid) => {
+            if (expandedIds.has(cid)) {
+                collapseContainerNode(cid, false, false);
             }
-        } else {
-            subs.forEach((sub) => {
-                if (expandedSubsectors.has(sub.id())) {
-                    setSubsectorExpanded(sub.id(), false, false, false);
-                }
+        });
+
+        expandedIds.delete(nodeId);
+        parentNode.removeClass('expanded');
+
+        const childEles = cy.collection(childIds.map((id) => cy.getElementById(id)));
+        const parentPos = parentNode.position();
+
+        if (animate && !childEles.empty()) {
+            cy.stop(false);
+            childEles.forEach((child) => {
+                child.stop(true);
+                child.animate(
+                    {
+                        position: { x: parentPos.x, y: parentPos.y },
+                        style: { opacity: 0 }
+                    },
+                    {
+                        duration: 150,
+                        easing: 'ease-in-cubic',
+                        complete: () => {
+                            if (!expandedIds.has(nodeId)) {
+                                child.addClass('collapsed-hidden');
+                            }
+                            child.removeStyle('opacity');
+                        }
+                    }
+                );
             });
-
-            expandedCategories.delete(categoryId);
-            catNode.removeClass('expanded');
-
-            const catPos = catNode.position();
-            if (animate && subs.length > 0) {
-                let remaining = subs.length;
-                subs.forEach((sub) => {
-                    sub.stop(true);
-                    sub.animate(
-                        { position: { x: catPos.x, y: catPos.y } },
-                        {
-                            duration: 200,
-                            easing: 'ease-in-cubic',
-                            complete: () => {
-                                if (!expandedCategories.has(categoryId)) {
-                                    sub.addClass('collapsed-hidden');
-                                }
-                                remaining -= 1;
-                                if (remaining === 0 && autoFit) {
-                                    fitElements(cy.elements(':visible'), 240);
-                                }
-                            }
-                        }
-                    );
-                });
-            } else {
-                subs.addClass('collapsed-hidden');
-                if (autoFit) fitElements(cy.elements(':visible'), 0);
-            }
+            updateDynamicRadarRings();
+            if (autoFit) fitElements(cy.elements(':visible'), 240);
+        } else {
+            childEles.addClass('collapsed-hidden');
+            childEles.removeStyle('opacity');
+            updateDynamicRadarRings();
+            if (autoFit) fitElements(cy.elements(':visible'), 0);
         }
     }
 
     function ensureNodeVisible(nodeId, autoFit = false) {
-        const ele = cy.getElementById(nodeId);
-        if (ele.empty()) return;
-        const catId = ele.data('categoryId');
-        const subId = ele.data('subsectorId');
+        if (nodeId === hubId || cy.getElementById(nodeId).empty()) return;
 
-        if (catId && !expandedCategories.has(catId)) {
-            setCategoryExpanded(catId, true, false, false);
+        // Walk parentGraphIdMap upward to root category
+        const ancestors = [];
+        let cur = parentGraphIdMap.get(nodeId);
+        while (cur) {
+            ancestors.unshift(cur);
+            cur = parentGraphIdMap.get(cur);
         }
-        if (subId && !expandedSubsectors.has(subId)) {
-            setSubsectorExpanded(subId, true, false, autoFit);
+
+        ancestors.forEach((ancId) => {
+            if (!expandedIds.has(ancId)) {
+                expandContainerNode(ancId, false, false);
+            }
+        });
+
+        if (autoFit) {
+            fitElements(cy.elements(':visible'), 260);
         }
     }
 
-    // Hover HUD bindings
-    cy.on('mouseover', 'node.central-hub, node.category-node, node.subsector-node', (evt) => {
+    // Hover HUD bindings (hub, categories, and any branch)
+    cy.on('mouseover', 'node.central-hub, node.category-node, node.branch-node', (evt) => {
         showTooltipForNode(evt.target);
     });
-    cy.on('mouseout', 'node.central-hub, node.category-node, node.subsector-node', hideTooltip);
+    cy.on('mouseout', 'node.central-hub, node.category-node, node.branch-node', hideTooltip);
     cy.on('drag pan zoom', hideTooltip);
 
     // Click / Tap bindings
@@ -929,35 +1059,33 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         }
     });
 
-    cy.on('tap', 'node.category-node', (evt) => {
+    cy.on('tap', 'node.category-node, node.branch-node', (evt) => {
         hideTooltip();
-        const catId = evt.target.data('categoryId');
-        const willExpand = !expandedCategories.has(catId);
+        const nodeId = evt.target.id();
+        const parentId = evt.target.data('parentGraphId');
+        const willExpand = !expandedIds.has(nodeId);
 
         if (willExpand) {
-            for (const otherCatId of [...expandedCategories]) {
-                if (otherCatId !== catId) {
-                    setCategoryExpanded(otherCatId, false, false, false);
+            if (evt.target.hasClass('category-node')) {
+                // Collapse other expanded categories so radial radar stays uncluttered
+                for (const otherId of [...expandedIds]) {
+                    const otherEle = cy.getElementById(otherId);
+                    if (otherId !== nodeId && otherEle.hasClass('category-node')) {
+                        collapseContainerNode(otherId, false, false);
+                    }
+                }
+            } else if (parentId) {
+                // Collapse sibling branches under the same parent
+                for (const sibId of childrenGraphIds.get(parentId) || []) {
+                    if (sibId !== nodeId && expandedIds.has(sibId)) {
+                        collapseContainerNode(sibId, false, false);
+                    }
                 }
             }
+            expandContainerNode(nodeId, true, true);
+        } else {
+            collapseContainerNode(nodeId, true, true);
         }
-        setCategoryExpanded(catId, willExpand, true, true);
-    });
-
-    cy.on('tap', 'node.subsector-node', (evt) => {
-        hideTooltip();
-        const subId = evt.target.id();
-        const catId = evt.target.data('categoryId');
-        const willExpand = !expandedSubsectors.has(subId);
-
-        if (willExpand) {
-            cy.nodes(`node.subsector-node[categoryId="${catId}"]`).forEach((sib) => {
-                if (sib.id() !== subId && expandedSubsectors.has(sib.id())) {
-                    setSubsectorExpanded(sib.id(), false, false, false);
-                }
-            });
-        }
-        setSubsectorExpanded(subId, willExpand, true, true);
     });
 
     cy.on('tap', 'node.topic-node', (evt) => {
@@ -986,7 +1114,9 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             selectHub();
             return;
         }
-        ensureNodeVisible(nodeId, false);
+        if (!isFlightPlanActive) {
+            ensureNodeVisible(nodeId, false);
+        }
         const ele = cy.getElementById(nodeId);
         if (!ele.empty()) {
             ele.addClass('selected');
@@ -999,7 +1129,9 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             fitElements(cy.elements(':visible'), 300);
             return;
         }
-        ensureNodeVisible(nodeId, false);
+        if (!isFlightPlanActive) {
+            ensureNodeVisible(nodeId, false);
+        }
         if (select) {
             selectNode(nodeId);
         }
@@ -1063,18 +1195,89 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         }
     }
 
-    function setFlightPlan(plan) {
+    function exitFlightPlanMode(animate = true) {
         cy.edges('.flight-plan-edge').remove();
         cy.nodes('.flight-plan-node').removeClass('flight-plan-node');
 
+        activePlanNodes.forEach((id) => {
+            const n = cy.getElementById(id);
+            if (!n.empty() && n.data('origLabel')) {
+                n.data('label', n.data('origLabel'));
+            }
+        });
+        activePlanNodes = [];
+        isFlightPlanActive = false;
+
+        cy.elements('.flight-plan-hidden').removeClass('flight-plan-hidden');
+
+        cy.nodes().forEach((n) => {
+            if (n.id() === hubId || n.hasClass('category-node')) {
+                n.removeClass('collapsed-hidden');
+                n.position({ x: n.data('homeX'), y: n.data('homeY') });
+            } else {
+                const pId = n.data('parentGraphId');
+                if (pId && expandedIds.has(pId)) {
+                    n.removeClass('collapsed-hidden');
+                    n.position({ x: n.data('homeX'), y: n.data('homeY') });
+                } else {
+                    n.addClass('collapsed-hidden');
+                    n.position({ x: n.data('parentX') ?? 0, y: n.data('parentY') ?? 0 });
+                }
+            }
+        });
+
+        updateDynamicRadarRings();
+        fitElements(cy.elements(':visible'), animate ? 280 : 0);
+    }
+
+    function setFlightPlan(plan) {
         if (!plan || !Array.isArray(plan.nodeIds) || plan.nodeIds.length === 0) {
+            if (isFlightPlanActive) {
+                exitFlightPlanMode(true);
+            }
             return;
         }
 
+        if (isFlightPlanActive) {
+            exitFlightPlanMode(false);
+        }
+
         const validIds = plan.nodeIds.filter((id) => !cy.getElementById(id).empty());
-        validIds.forEach((id) => {
-            ensureNodeVisible(id, false);
-            cy.getElementById(id).addClass('flight-plan-node');
+        if (validIds.length === 0) return;
+
+        isFlightPlanActive = true;
+        activePlanNodes = validIds;
+        const planSet = new Set(validIds);
+
+        // Hide all nodes and edges outside the active flight plan
+        cy.nodes().forEach((n) => {
+            if (planSet.has(n.id())) {
+                n.removeClass('collapsed-hidden flight-plan-hidden');
+                n.addClass('flight-plan-node');
+            } else {
+                n.addClass('flight-plan-hidden');
+            }
+        });
+        cy.edges().forEach((e) => {
+            e.addClass('flight-plan-hidden');
+        });
+
+        // Arrange plan nodes in a clean, spacious airway centered at (0, 0)
+        const total = validIds.length;
+        const stepX = total <= 1 ? 0 : Math.max(155, Math.min(200, 1020 / (total - 1)));
+        const yAmp = 68;
+
+        validIds.forEach((id, idx) => {
+            const n = cy.getElementById(id);
+            if (!n.data('origLabel')) {
+                n.data('origLabel', n.data('label'));
+            }
+            const num = String(idx + 1).padStart(2, '0');
+            n.data('label', `${num}\n${n.data('origLabel')}`);
+
+            const x = Math.round((idx - (total - 1) / 2) * stepX);
+            const y = total <= 1 ? 0 : idx % 2 === 0 ? -yAmp : yAmp;
+            n.position({ x, y });
         });
 
         const newEdges = [];
@@ -1094,10 +1297,10 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             cy.add(newEdges);
         }
 
-        const routeNodes = cy.collection(validIds.map((id) => cy.getElementById(id)));
-        if (routeNodes.length > 0) {
-            fitElements(routeNodes, 380);
-        }
+        currentOuterRadius = renderRadarCompass(radarWorldEl, 3, 0) || currentOuterRadius;
+        lastRenderedDepth = 3;
+        lastRenderedOuterRadius = currentOuterRadius;
+        fitElements(null, 240);
     }
 
     function zoomIn() {

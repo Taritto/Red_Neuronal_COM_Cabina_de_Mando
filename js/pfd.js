@@ -243,6 +243,31 @@ export function createPFD(contentEl, altimeterEl, callbacks = {}) {
             `
                 : '';
 
+        const extraLinks = Array.isArray(node.extraLinks)
+            ? node.extraLinks.filter((l) => l && l.url && l.label)
+            : [];
+        const extraLinksHtml =
+            extraLinks.length > 0
+                ? `
+                <div class="pfd-extra-links">
+                    ${extraLinks
+                        .map(
+                            (l) => `
+                        <a
+                            class="btn-extra-link"
+                            href="${escapeHtml(l.url)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            ${escapeHtml(l.label)} &#8599;
+                        </a>
+                    `
+                        )
+                        .join('')}
+                </div>
+            `
+                : '';
+
         const tagsHtml = (node.tags || [])
             .map((tag) => `<span class="pfd-tag">#${escapeHtml(String(tag).toUpperCase())}</span>`)
             .join('');
@@ -293,6 +318,8 @@ export function createPFD(contentEl, altimeterEl, callbacks = {}) {
                 </label>
             </div>
 
+            ${extraLinksHtml}
+
             ${crossLinksHtml}
 
             ${tagsHtml ? `<div class="pfd-tags">${tagsHtml}</div>` : ''}
@@ -307,17 +334,23 @@ export function createPFD(contentEl, altimeterEl, callbacks = {}) {
             });
         }
 
+        const markExploredOnOpen = () => {
+            if (checkbox && !checkbox.checked) {
+                checkbox.checked = true;
+            }
+            if (typeof callbacks.onVideoExplore === 'function') {
+                callbacks.onVideoExplore(node.id);
+            }
+        };
+
         const videoLink = contentEl.querySelector('#pfd-video-link');
         if (videoLink) {
-            videoLink.addEventListener('click', () => {
-                if (checkbox && !checkbox.checked) {
-                    checkbox.checked = true;
-                }
-                if (typeof callbacks.onVideoExplore === 'function') {
-                    callbacks.onVideoExplore(node.id);
-                }
-            });
+            videoLink.addEventListener('click', markExploredOnOpen);
         }
+
+        contentEl.querySelectorAll('.btn-extra-link').forEach((extraLink) => {
+            extraLink.addEventListener('click', markExploredOnOpen);
+        });
 
         contentEl.querySelectorAll('[data-jump-id]').forEach((btn) => {
             btn.addEventListener('click', () => {

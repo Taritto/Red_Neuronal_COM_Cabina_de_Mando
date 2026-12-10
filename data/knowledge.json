@@ -2,11 +2,11 @@
   "hub": {
     "id": "central-briefing",
     "shortLabel": "TORRE // BRIEFING",
-    "title": "Red de Pensamiento Tecnológico",
+    "title": "Red Neuronal de Pensamiento Tecnológico",
     "audioUrl": "audio/briefing.mp3",
-    "hoverText": "Punto de partida: escuchá el briefing de cabina y explorá los 5 sectores conectados de la Red de Pensamiento Tecnológico.",
+    "hoverText": "Punto de partida: escuchá el briefing de cabina y explorá los 5 sectores conectados de la Red Neuronal de Pensamiento Tecnológico.",
     "hook": "¿Y si la tecnología no fueran temas sueltos, sino una red viva de ideas conectadas?",
-    "teaser": "Bienvenido al Flight Deck de Comunicación de Datos. Ponete los auriculares, escuchá el briefing de despegue y elegí qué sector del radar querés explorar primero.",
+    "teaser": "Bienvenido al Flight Deck de la Red Neuronal de Pensamiento Tecnológico. Ponete los auriculares, escuchá el briefing de despegue y elegí qué sector del radar querés explorar primero.",
     "exploreQuestions": [
       "¿Cómo se conectan las redes que usás todos los días con los grandes hitos de ingeniería?",
       "¿Qué ruta de vuelo vas a trazar hoy para subir de rango?"
@@ -18,127 +18,233 @@
       "label": "COMUNICACION DE DATOS",
       "color": "#00E5FF",
       "description": "¿Cómo viaja realmente la información por cables, luz y ondas invisibles?",
-      "hoverText": "Explorá 4 sub-sectores: fibra óptica, WiFi y espectro, redes móviles/satelitales y los secretos de la latencia."
+      "hoverText": "4 ramas principales (con subramas): arquitectura/protocolos, fibra óptica, espectro inalámbrico y tráfico."
     },
     {
       "id": "tec-arg",
       "label": "TECNOLOGIA ARGENTINA",
       "color": "#00FF66",
       "description": "Ingeniería soberana, hitos aeroespaciales, nucleares e industriales hechos en Argentina.",
-      "hoverText": "Explorá 4 sub-sectores: satélites y cohetes, aviación cordobesa, energía nuclear y grandes hitos de ciencia e industria."
+      "hoverText": "4 ramas principales: espacio y satélites, aviación y defensa (subdividida), energía nuclear e industria/ciencia."
     },
     {
       "id": "fisica-ciencia",
       "label": "FISICA Y CIENCIA",
       "color": "#FFB300",
       "description": "Fenómenos físicos, ingeniería cotidiana, cosmos y cómo percibimos la realidad.",
-      "hoverText": "Explorá 3 sub-sectores: física aplicada e ingeniería, relatividad/universo y biología de la percepción."
+      "hoverText": "4 ramas principales: electromagnetismo, mecánica y cuántica, cosmos/relatividad y biología de la percepción."
     },
     {
       "id": "ia-digital",
       "label": "IA Y MUNDO DIGITAL",
       "color": "#B388FF",
       "description": "Inteligencia artificial, sus límites físicos y filosóficos, algoritmos y acceso al conocimiento.",
-      "hoverText": "Explorá 2 sub-sectores: promesas y límites reales de la IA, y el impacto social de los algoritmos."
+      "hoverText": "2 ramas principales: límites, singularidad y control de la IA, más sociedad y algoritmos."
     },
     {
       "id": "para-pensar",
       "label": "PARA PENSAR",
       "color": "#FF7043",
       "description": "Conciencia, ética, historia, economía y preguntas incómodas sobre el mundo moderno.",
-      "hoverText": "Explorá 2 sub-sectores: conciencia y ética (Grinberg, Soublette) e historia, tiempo y poder."
+      "hoverText": "2 ramas principales: conciencia/ética y historia, tiempo y sistemas de poder."
     }
   ],
-  "subsectors": [
+  "branches": [
     {
-      "id": "sub-fisica-fibra",
+      "id": "br-arquitectura-protocolos",
+      "parentId": "com-datos",
       "categoryId": "com-datos",
-      "label": "CABLES Y FIBRA",
-      "hoverText": "De la Capa 1 y 2 a los cables submarinos: cómo viaja físicamente internet por vidrio y cobre."
+      "label": "ARQUITECTURA Y PROTOCOLOS",
+      "hoverText": "Modelo OSI, capas de red, equipos de enrutamiento, NAT/IPv6 y buses de campo."
     },
     {
-      "id": "sub-wifi-espectro",
+      "id": "br-capas-enrutamiento",
+      "parentId": "br-arquitectura-protocolos",
       "categoryId": "com-datos",
-      "label": "WIFI Y ESPECTRO",
-      "hoverText": "Ondas invisibles, obstáculos cotidianos, WiFi 6 (OFDMA) y el truco de MIMO y Massive MIMO."
+      "label": "CAPAS Y ENRUTAMIENTO",
+      "hoverText": "Modelo OSI, Capa 1 y 2, Hub/Switch/Router/AP y el parche histórico de NAT/IPv6."
     },
     {
-      "id": "sub-movil-espacio",
+      "id": "br-buses-iot",
+      "parentId": "br-arquitectura-protocolos",
       "categoryId": "com-datos",
-      "label": "MOVIL, 6G Y SATELITAL",
-      "hoverText": "Handover celular, LTE+, antenas rurales, el futuro del 6G, Starlink sin motores y redes LoRa."
+      "label": "BUSES E IOT",
+      "hoverText": "Comunicación robusta en vehículos y sensores: CAN bus vs RS-485 y largo alcance LoRa."
     },
     {
-      "id": "sub-latencia-trafico",
+      "id": "br-fibra-infraestructura",
+      "parentId": "com-datos",
       "categoryId": "com-datos",
-      "label": "LATENCIA Y TRAFICO",
-      "hoverText": "El origen de Ping, por qué las videollamadas se traban y cómo medir tu ancho de banda real."
+      "label": "FIBRA E INFRAESTRUCTURA",
+      "hoverText": "Desde redes GPON y splitters pasivos en tu cuadra hasta los cables submarinos."
     },
     {
-      "id": "sub-espacio-arg",
+      "id": "br-redes-acceso-fibra",
+      "parentId": "br-fibra-infraestructura",
+      "categoryId": "com-datos",
+      "label": "ACCESO GPON / FTTH",
+      "hoverText": "Cómo se comparte un hilo GPON entre 64 casas, HFC vs FTTH, curvaturas y lluvia."
+    },
+    {
+      "id": "br-backbone-global",
+      "parentId": "br-fibra-infraestructura",
+      "categoryId": "com-datos",
+      "label": "BACKBONE GLOBAL",
+      "hoverText": "La verdadera infraestructura física submarina que sostiene internet entre continentes."
+    },
+    {
+      "id": "br-espectro-inalambrico",
+      "parentId": "com-datos",
+      "categoryId": "com-datos",
+      "label": "ESPECTRO INALAMBRICO",
+      "hoverText": "Ondas WiFi, multiantenas MIMO, redes móviles hasta 6G, satélites y radioenlaces."
+    },
+    {
+      "id": "br-wifi-multiantena",
+      "parentId": "br-espectro-inalambrico",
+      "categoryId": "com-datos",
+      "label": "WIFI Y MULTIANTENA",
+      "hoverText": "Propagación electromagnética, WiFi 6 (OFDMA), MIMO y arreglos Massive MIMO."
+    },
+    {
+      "id": "br-movil-satelital",
+      "parentId": "br-espectro-inalambrico",
+      "categoryId": "com-datos",
+      "label": "MOVIL, SATELITAL Y RF",
+      "hoverText": "Handover celular, LTE+, 4G rural, 6G, Starlink en alta mar e inhibidores de drones."
+    },
+    {
+      "id": "br-rendimiento-trafico",
+      "parentId": "com-datos",
+      "categoryId": "com-datos",
+      "label": "RENDIMIENTO Y TRAFICO",
+      "hoverText": "Origen de Ping, latencia vs ancho de banda, buffering en vivo y consumo del hogar."
+    },
+    {
+      "id": "br-espacio-arg",
+      "parentId": "tec-arg",
       "categoryId": "tec-arg",
       "label": "ESPACIO Y SATELITES",
-      "hoverText": "ARSAT-1, radares SAOCOM en banda L, las salas limpias de CONAE y cohetes nacionales."
+      "hoverText": "ARSAT-1, radares SAOCOM en banda L, salas limpias de CONAE y cohetes nacionales."
     },
     {
-      "id": "sub-aviacion-defensa",
+      "id": "br-aviacion-defensa",
+      "parentId": "tec-arg",
       "categoryId": "tec-arg",
       "label": "AVIACION Y DEFENSA",
-      "hoverText": "Del Pulqui II y los helicópteros de Cicaré al Pucará, el Pampa III y sistemas guiados."
+      "hoverText": "Aeronaves diseñadas en Córdoba y Saladillo junto a sistemas guiados y vectores."
     },
     {
-      "id": "sub-nuclear-arg",
+      "id": "br-aviacion-nacional",
+      "parentId": "br-aviacion-defensa",
+      "categoryId": "tec-arg",
+      "label": "AVIACION NACIONAL",
+      "hoverText": "Del Pulqui II y los helicópteros de Cicaré al Pucará y la cabina digital del Pampa III."
+    },
+    {
+      "id": "br-sistemas-vectores",
+      "parentId": "br-aviacion-defensa",
+      "categoryId": "tec-arg",
+      "label": "SISTEMAS Y VECTORES",
+      "hoverText": "Ingeniería contrarreloj en Pucará-Torpedo, integración Exocet, Cóndor II y Dardo."
+    },
+    {
+      "id": "br-nuclear-arg",
+      "parentId": "tec-arg",
       "categoryId": "tec-arg",
       "label": "ENERGIA NUCLEAR",
       "hoverText": "Reparaciones robóticas subacuáticas en Atucha II y el desarrollo secreto de Pilcaniyeu."
     },
     {
-      "id": "sub-industria-salud",
+      "id": "br-industria-ciencia",
+      "parentId": "tec-arg",
       "categoryId": "tec-arg",
       "label": "INDUSTRIA Y CIENCIA",
-      "hoverText": "Locomotoras, calculadoras de los 70, el Rastrojero y los aportes globales de Milstein y Favaloro."
+      "hoverText": "Locomotora CM1, FATE Microcifra, Rastrojero y los aportes globales de Milstein y Favaloro."
     },
     {
-      "id": "sub-fisica-ingenieria",
+      "id": "br-electromagnetismo",
+      "parentId": "fisica-ciencia",
       "categoryId": "fisica-ciencia",
-      "label": "INGENIERIA Y FENOMENOS",
-      "hoverText": "USB-C, desbloqueo facial 3D, alta tensión, corrientes de Foucault, levitación cuántica y el oloide."
+      "label": "ELECTROMAGNETISMO",
+      "hoverText": "Vector de Poynting, Efecto Ferranti, tensión de paso, corrientes de Foucault y USB-C."
     },
     {
-      "id": "sub-universo-relatividad",
+      "id": "br-mecanica-optica",
+      "parentId": "fisica-ciencia",
+      "categoryId": "fisica-ciencia",
+      "label": "MECANICA Y CUANTICA",
+      "hoverText": "Péndulo de Foucault, Coriolis, amortiguadores Stockbridge, oloide, Face ID 3D y levitación."
+    },
+    {
+      "id": "br-cosmos-relatividad",
+      "parentId": "fisica-ciencia",
       "categoryId": "fisica-ciencia",
       "label": "COSMOS Y RELATIVIDAD",
-      "hoverText": "Relatividad de Einstein, antimateria, GPS, entrelazamiento cuántico y cosmología moderna."
+      "hoverText": "Relatividad, viajar al 99,9999% de la luz, antimateria, GPS y cosmología moderna."
     },
     {
-      "id": "sub-biologia-mente",
+      "id": "br-biologia-percepcion",
+      "parentId": "fisica-ciencia",
       "categoryId": "fisica-ciencia",
       "label": "BIOLOGIA Y PERCEPCION",
-      "hoverText": "Cómo arma la imagen el ojo humano, hiperfantasía, biología molecular, evolución e identidad genética."
+      "hoverText": "Cómo construye la visión el ojo, hiperfantasía, biología molecular, evolución y ADN."
     },
     {
-      "id": "sub-ia-limites",
+      "id": "br-ia-debates",
+      "parentId": "ia-digital",
       "categoryId": "ia-digital",
-      "label": "IA: PROMESAS Y LIMITES",
-      "hoverText": "IA agéntica, consumo energético, escepticismo sobre LLMs, medicina, Gödel y los límites del cómputo."
+      "label": "IA: LIMITES Y RIESGOS",
+      "hoverText": "Capacidades reales, gasto energético, singularidad matemática y gobernanza democrática."
     },
     {
-      "id": "sub-sociedad-digital",
+      "id": "br-ia-capacidades",
+      "parentId": "br-ia-debates",
+      "categoryId": "ia-digital",
+      "label": "CAPACIDADES Y LIMITES",
+      "hoverText": "IA agéntica, límite energético, escepticismo sobre LLMs, medicina y Gödel/Turing."
+    },
+    {
+      "id": "br-ia-gobernanza",
+      "parentId": "br-ia-debates",
+      "categoryId": "ia-digital",
+      "label": "SINGULARIDAD Y CONTROL",
+      "hoverText": "Demostraciones ilegibles para humanos (Riemann/Lean) y coordinación autónoma de agentes."
+    },
+    {
+      "id": "br-sociedad-algoritmos",
+      "parentId": "ia-digital",
       "categoryId": "ia-digital",
       "label": "SOCIEDAD Y ALGORITMOS",
-      "hoverText": "Capitalismo de vigilancia en redes sociales, regulación de IA en escuelas y acceso libre con Sci-Hub."
+      "hoverText": "Capitalismo de vigilancia en redes, IA en escuelas de China y acceso libre con Sci-Hub."
     },
     {
-      "id": "sub-conciencia-etica",
+      "id": "br-conciencia-etica",
+      "parentId": "para-pensar",
       "categoryId": "para-pensar",
       "label": "CONCIENCIA Y ETICA",
-      "hoverText": "Teoría Sintérgica de Jacobo Grinberg, experimentos láser, sincronicidad y cooperación animal."
+      "hoverText": "Teoría Sintérgica, experimentos láser, sincronicidad, ética animal y romper límites mentales."
     },
     {
-      "id": "sub-historia-poder",
+      "id": "br-historia-poder",
+      "parentId": "para-pensar",
       "categoryId": "para-pensar",
-      "label": "HISTORIA Y PODER",
-      "hoverText": "Cómo el reloj cambió la civilización, Revolución de Mayo, Reserva Federal y el caso Sackler."
+      "label": "HISTORIA, TIEMPO Y PODER",
+      "hoverText": "Raíces argentinas y ancestrales junto a los sistemas que moldean el poder global."
+    },
+    {
+      "id": "br-historia-argentina",
+      "parentId": "br-historia-poder",
+      "categoryId": "para-pensar",
+      "label": "RAICES Y MEMORIA",
+      "hoverText": "El Shincal mapeado con LIDAR en Catamarca, el gesto de Belgrano y Mayo de 1810."
+    },
+    {
+      "id": "br-sistemas-poder",
+      "parentId": "br-historia-poder",
+      "categoryId": "para-pensar",
+      "label": "SISTEMAS DE PODER",
+      "hoverText": "El reloj mecánico que disciplinó el tiempo, la Reserva Federal y el caso Sackler."
     }
   ],
   "nodes": [
@@ -159,7 +265,7 @@
         "fisica",
         "diagnostico"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-capas-enrutamiento"
     },
     {
       "id": "capa-2-mac-arp-vlan",
@@ -178,7 +284,7 @@
         "switch",
         "vlan"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-capas-enrutamiento"
     },
     {
       "id": "fibra-doblar",
@@ -197,7 +303,7 @@
         "optica",
         "atenuacion"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-redes-acceso-fibra"
     },
     {
       "id": "fibra-lluvia",
@@ -216,7 +322,7 @@
         "fallas",
         "mantenimiento"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-redes-acceso-fibra"
     },
     {
       "id": "hfc-vs-ftth",
@@ -235,7 +341,7 @@
         "hfc",
         "infraestructura"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-redes-acceso-fibra"
     },
     {
       "id": "cables-submarinos",
@@ -254,7 +360,7 @@
         "backbone",
         "fibra"
       ],
-      "subsectorId": "sub-fisica-fibra"
+      "parentId": "br-backbone-global"
     },
     {
       "id": "wifi-propagacion",
@@ -273,7 +379,7 @@
         "electromagnetismo",
         "propagacion"
       ],
-      "subsectorId": "sub-wifi-espectro"
+      "parentId": "br-wifi-multiantena"
     },
     {
       "id": "wifi-6-ofdma",
@@ -292,7 +398,7 @@
         "ofdma",
         "espectro"
       ],
-      "subsectorId": "sub-wifi-espectro"
+      "parentId": "br-wifi-multiantena"
     },
     {
       "id": "mimo-wifi-5g",
@@ -311,7 +417,7 @@
         "multiplexacion",
         "beamforming"
       ],
-      "subsectorId": "sub-wifi-espectro"
+      "parentId": "br-wifi-multiantena"
     },
     {
       "id": "massive-mimo",
@@ -330,7 +436,7 @@
         "massive-mimo",
         "antenas"
       ],
-      "subsectorId": "sub-wifi-espectro"
+      "parentId": "br-wifi-multiantena"
     },
     {
       "id": "antenas-celulares-handover",
@@ -349,7 +455,7 @@
         "handover",
         "qam"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-movil-satelital"
     },
     {
       "id": "lte-plus",
@@ -368,7 +474,7 @@
         "lte",
         "espectro"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-movil-satelital"
     },
     {
       "id": "internet-rural-4g",
@@ -387,7 +493,7 @@
         "antenas",
         "lte"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-movil-satelital"
     },
     {
       "id": "redes-6g",
@@ -406,7 +512,7 @@
         "mmwave",
         "futuro"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-movil-satelital"
     },
     {
       "id": "starlink-phased-array",
@@ -425,7 +531,13 @@
         "phased-array",
         "leo"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-movil-satelital",
+      "extraLinks": [
+        {
+          "label": "Starlink en alta mar y enlaces láser",
+          "url": "https://www.facebook.com/reel/1460070322706033"
+        }
+      ]
     },
     {
       "id": "lora-chirps",
@@ -444,7 +556,7 @@
         "iot",
         "modulacion"
       ],
-      "subsectorId": "sub-movil-espacio"
+      "parentId": "br-buses-iot"
     },
     {
       "id": "ping-historia",
@@ -463,7 +575,7 @@
         "icmp",
         "historia"
       ],
-      "subsectorId": "sub-latencia-trafico"
+      "parentId": "br-rendimiento-trafico"
     },
     {
       "id": "ping-vs-latencia",
@@ -482,7 +594,7 @@
         "ping",
         "qos"
       ],
-      "subsectorId": "sub-latencia-trafico"
+      "parentId": "br-rendimiento-trafico"
     },
     {
       "id": "youtube-vs-videollamadas",
@@ -501,7 +613,7 @@
         "tiempo-real",
         "buffer"
       ],
-      "subsectorId": "sub-latencia-trafico"
+      "parentId": "br-rendimiento-trafico"
     },
     {
       "id": "megas-hogar",
@@ -520,7 +632,7 @@
         "trafico",
         "hogar"
       ],
-      "subsectorId": "sub-latencia-trafico"
+      "parentId": "br-rendimiento-trafico"
     },
     {
       "id": "megas-no-acumulan",
@@ -539,7 +651,7 @@
         "volumen",
         "redes"
       ],
-      "subsectorId": "sub-latencia-trafico"
+      "parentId": "br-rendimiento-trafico"
     },
     {
       "id": "arsat-1",
@@ -558,7 +670,7 @@
         "invap",
         "soberania"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "arsat-1-kourou",
@@ -577,7 +689,7 @@
         "educacion",
         "satelital"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "saocom-banda-l",
@@ -596,7 +708,7 @@
         "banda-l",
         "conae"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "saocom-vida-util",
@@ -615,7 +727,7 @@
         "conae",
         "espacio"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "conae-cordoba",
@@ -634,7 +746,7 @@
         "conae",
         "ensayos"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "tronador-ii",
@@ -653,7 +765,7 @@
         "conae",
         "propulsion"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "aventura-i",
@@ -672,7 +784,7 @@
         "nanosatelites",
         "espacio"
       ],
-      "subsectorId": "sub-espacio-arg"
+      "parentId": "br-espacio-arg"
     },
     {
       "id": "pulqui-ii",
@@ -691,7 +803,7 @@
         "cordoba",
         "historia"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "iae-37-horten",
@@ -710,7 +822,7 @@
         "aerodinamica",
         "cordoba"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "cicare-vuelo-vertical",
@@ -729,7 +841,7 @@
         "innovacion",
         "autodidacta"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "ia-58-pucara",
@@ -748,7 +860,7 @@
         "cordoba",
         "defensa"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "pucara-torpedo",
@@ -767,7 +879,7 @@
         "aerodinamica",
         "historia"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-sistemas-vectores"
     },
     {
       "id": "ia-63-pampa-iii",
@@ -786,7 +898,7 @@
         "fadea",
         "cordoba"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "pampa-2000-jpats",
@@ -805,7 +917,7 @@
         "exportacion",
         "cordoba"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-aviacion-nacional"
     },
     {
       "id": "exocet-integracion",
@@ -824,7 +936,7 @@
         "electronica",
         "ingenieria"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-sistemas-vectores"
     },
     {
       "id": "condor-ii",
@@ -843,7 +955,7 @@
         "cordoba",
         "geopolitica"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-sistemas-vectores"
     },
     {
       "id": "bomba-dardo",
@@ -862,7 +974,7 @@
         "avionica",
         "defensa"
       ],
-      "subsectorId": "sub-aviacion-defensa"
+      "parentId": "br-sistemas-vectores"
     },
     {
       "id": "atucha-ii-clase",
@@ -881,7 +993,7 @@
         "robotica",
         "energia"
       ],
-      "subsectorId": "sub-nuclear-arg"
+      "parentId": "br-nuclear-arg"
     },
     {
       "id": "atucha-ii-soldadura",
@@ -900,7 +1012,7 @@
         "soldadura",
         "pymes"
       ],
-      "subsectorId": "sub-nuclear-arg"
+      "parentId": "br-nuclear-arg"
     },
     {
       "id": "pilcaniyeu",
@@ -919,7 +1031,7 @@
         "invap",
         "soberania"
       ],
-      "subsectorId": "sub-nuclear-arg"
+      "parentId": "br-nuclear-arg"
     },
     {
       "id": "fadel-cm1",
@@ -938,7 +1050,7 @@
         "industria",
         "historia"
       ],
-      "subsectorId": "sub-industria-salud"
+      "parentId": "br-industria-ciencia"
     },
     {
       "id": "fate-microcifra",
@@ -957,7 +1069,7 @@
         "computacion",
         "historia"
       ],
-      "subsectorId": "sub-industria-salud"
+      "parentId": "br-industria-ciencia"
     },
     {
       "id": "rastrojero-iame",
@@ -976,7 +1088,7 @@
         "cordoba",
         "diseno"
       ],
-      "subsectorId": "sub-industria-salud"
+      "parentId": "br-industria-ciencia"
     },
     {
       "id": "milstein-anticuerpos",
@@ -995,7 +1107,7 @@
         "nobel",
         "etica"
       ],
-      "subsectorId": "sub-industria-salud"
+      "parentId": "br-industria-ciencia"
     },
     {
       "id": "favaloro-bypass",
@@ -1014,12 +1126,11 @@
         "ciencia",
         "argentina"
       ],
-      "subsectorId": "sub-industria-salud"
+      "parentId": "br-industria-ciencia"
     },
     {
       "id": "usbc-negociacion",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "USB-C",
       "title": "Cómo negocian el móvil y el cargador USB-C la carga rápida",
       "url": "https://www.facebook.com/reel/968923129557800",
@@ -1033,12 +1144,12 @@
         "electronica",
         "potencia",
         "usb-c"
-      ]
+      ],
+      "parentId": "br-electromagnetismo"
     },
     {
       "id": "desbloqueo-facial-ir",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "FACE ID 3D",
       "title": "Desbloqueo facial con 30.000 puntos infrarrojos",
       "url": "https://www.facebook.com/reel/2152270508981903",
@@ -1052,12 +1163,12 @@
         "optica",
         "sensores",
         "seguridad"
-      ]
+      ],
+      "parentId": "br-mecanica-optica"
     },
     {
       "id": "efecto-ferranti",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "EFECTO FERRANTI",
       "title": "El Efecto Ferranti: cuando el voltaje sube al final del cable",
       "url": "https://www.facebook.com/reel/1430345069042970",
@@ -1071,12 +1182,12 @@
         "electricidad",
         "energia",
         "fisica"
-      ]
+      ],
+      "parentId": "br-electromagnetismo"
     },
     {
       "id": "amortiguadores-stockbridge",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "STOCKBRIDGE",
       "title": "Por qué los cables de alta tensión llevan pesas colgando",
       "url": "https://www.facebook.com/reel/1284407287146467",
@@ -1090,12 +1201,12 @@
         "mecanica",
         "resonancia",
         "alta-tension"
-      ]
+      ],
+      "parentId": "br-mecanica-optica"
     },
     {
       "id": "tension-de-paso",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "TENSION PASO",
       "title": "Qué hacer si cae un cable de alta tensión: tensión de paso",
       "url": "https://www.facebook.com/reel/1117594707258434",
@@ -1109,12 +1220,12 @@
         "seguridad",
         "electricidad",
         "fisica"
-      ]
+      ],
+      "parentId": "br-electromagnetismo"
     },
     {
       "id": "corrientes-foucault",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "FOUCAULT",
       "title": "Amortiguamiento magnético y corrientes de Foucault en el cobre",
       "url": "https://www.facebook.com/reel/2119886155599816",
@@ -1128,12 +1239,12 @@
         "magnetismo",
         "electromagnetismo",
         "industria"
-      ]
+      ],
+      "parentId": "br-electromagnetismo"
     },
     {
       "id": "levitacion-cuantica",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "LEVITACION",
       "title": "Levitación magnética y física cuántica a bajas temperaturas",
       "url": "https://www.facebook.com/reel/2236411393795010",
@@ -1147,12 +1258,12 @@
         "cuantica",
         "superconductividad",
         "fisica"
-      ]
+      ],
+      "parentId": "br-mecanica-optica"
     },
     {
       "id": "el-oloide",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-fisica-ingenieria",
       "shortLabel": "OLOIDE",
       "title": "El oloide: la figura geométrica que rueda cambiando de forma",
       "url": "https://www.facebook.com/reel/2413169549208363",
@@ -1166,12 +1277,12 @@
         "geometria",
         "diseño",
         "fluidos"
-      ]
+      ],
+      "parentId": "br-mecanica-optica"
     },
     {
       "id": "einstein-relatividad",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-universo-relatividad",
       "shortLabel": "RELATIVIDAD",
       "title": "Explicación de la Teoría de la Relatividad de Einstein",
       "url": "https://www.facebook.com/watch/?v=659919356556841&rdid=Cj0wdjXNWLgoFVHs",
@@ -1185,12 +1296,12 @@
         "einstein",
         "espacio-tiempo",
         "fisica"
-      ]
+      ],
+      "parentId": "br-cosmos-relatividad"
     },
     {
       "id": "edelstein-universo",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-universo-relatividad",
       "shortLabel": "EDELSTEIN I",
       "title": "Historias asombrosas sobre la ciencia y el universo — José Edelstein",
       "url": "https://www.youtube.com/watch?v=LHzTiQswfSI",
@@ -1204,12 +1315,12 @@
         "cosmos",
         "gps",
         "ciencia"
-      ]
+      ],
+      "parentId": "br-cosmos-relatividad"
     },
     {
       "id": "edelstein-einstein-cuantica",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-universo-relatividad",
       "shortLabel": "EDELSTEIN II",
       "title": "Einstein era un conservador: mapas físicos y entrelazamiento cuántico",
       "url": "https://www.youtube.com/watch?v=I6NEDAUxGkk",
@@ -1223,12 +1334,12 @@
         "cuantica",
         "epistemologia",
         "fisica"
-      ]
+      ],
+      "parentId": "br-cosmos-relatividad"
     },
     {
       "id": "alcubierre-cosmos",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-universo-relatividad",
       "shortLabel": "ALCUBIERRE",
       "title": "Revoluciones de la física del siglo XX y cosmología — Miguel Alcubierre",
       "url": "https://www.youtube.com/watch?v=2jVY_7dYSRQ",
@@ -1242,12 +1353,12 @@
         "cosmologia",
         "relatividad",
         "astronomia"
-      ]
+      ],
+      "parentId": "br-cosmos-relatividad"
     },
     {
       "id": "ojo-humano-vision",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-biologia-mente",
       "shortLabel": "OJO HUMANO",
       "title": "El ojo humano: cómo el cerebro construye lo que ves",
       "url": "https://www.facebook.com/reel/4454806811415551",
@@ -1261,12 +1372,12 @@
         "neurociencia",
         "optica",
         "percepcion"
-      ]
+      ],
+      "parentId": "br-biologia-percepcion"
     },
     {
       "id": "hiperfantasia-arte",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-biologia-mente",
       "shortLabel": "HIPERFANTASIA",
       "title": "Arte sin mirar: hiperfantasía cognitiva y propiocepción",
       "url": "https://www.youtube.com/shorts/SGrRqqqizzA",
@@ -1280,12 +1391,12 @@
         "cerebro",
         "cognicion",
         "arte"
-      ]
+      ],
+      "parentId": "br-biologia-percepcion"
     },
     {
       "id": "kornblihtt-biologia",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-biologia-mente",
       "shortLabel": "BIOLOGIA MOL.",
       "title": "Biología molecular, evolución y ética genética — Alberto Kornblihtt",
       "url": "https://www.youtube.com/watch?v=_ccjf8OT4u8",
@@ -1299,12 +1410,12 @@
         "genetica",
         "conicet",
         "etica"
-      ]
+      ],
+      "parentId": "br-biologia-percepcion"
     },
     {
       "id": "kornblihtt-evolucion",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-biologia-mente",
       "shortLabel": "EVOLUCION",
       "title": "La evolución humana y nuestra huella genética — Alberto Kornblihtt",
       "url": "https://www.youtube.com/watch?v=NqLx4KIbpAM",
@@ -1318,12 +1429,12 @@
         "genoma",
         "evolucion",
         "ciencia"
-      ]
+      ],
+      "parentId": "br-biologia-percepcion"
     },
     {
       "id": "kornblihtt-memoria",
       "categoryId": "fisica-ciencia",
-      "subsectorId": "sub-biologia-mente",
       "shortLabel": "ADN E IDENTIDAD",
       "title": "La ciencia detrás de la memoria histórica — Alberto Kornblihtt",
       "url": "https://www.youtube.com/watch?v=dC69He3ylcI",
@@ -1337,12 +1448,12 @@
         "adn",
         "memoria",
         "argentina"
-      ]
+      ],
+      "parentId": "br-biologia-percepcion"
     },
     {
       "id": "hernandez-ia-agentica",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-ia-limites",
       "shortLabel": "IA AGENTICA",
       "title": "La IA agéntica y el mayor reto socioeconómico — Jon Hernández",
       "url": "https://www.youtube.com/watch?v=aJV7dVwCFts",
@@ -1356,12 +1467,12 @@
         "agentes",
         "empleo",
         "ia"
-      ]
+      ],
+      "parentId": "br-ia-capacidades"
     },
     {
       "id": "hernandez-energia-ia",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-ia-limites",
       "shortLabel": "ENERGIA E IA",
       "title": "Habilidades emergentes y el límite energético de la IA — Jon Hernández",
       "url": "https://www.youtube.com/watch?v=4EshZ3Fkx58",
@@ -1375,12 +1486,12 @@
         "energia",
         "seguridad-ia",
         "infraestructura"
-      ]
+      ],
+      "parentId": "br-ia-capacidades"
     },
     {
       "id": "mantaras-hype-ia",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-ia-limites",
       "shortLabel": "HYPE DE LA IA",
       "title": "La gran mentira de la IA: razonamiento vs estadística — Ramón L. de Mántaras",
       "url": "https://www.youtube.com/watch?v=ieYadopst4s",
@@ -1394,12 +1505,12 @@
         "llms",
         "pensamiento-critico",
         "ia"
-      ]
+      ],
+      "parentId": "br-ia-capacidades"
     },
     {
       "id": "paenza-ia-medicina",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-ia-limites",
       "shortLabel": "PAENZA / IA",
       "title": "Pros y contras de la IA: medicina y AlphaGo — Adrián Paenza",
       "url": "https://www.youtube.com/watch?v=BHDn0udsCfQ",
@@ -1413,12 +1524,12 @@
         "medicina",
         "alphago",
         "sociedad"
-      ]
+      ],
+      "parentId": "br-ia-capacidades"
     },
     {
       "id": "maquinas-sentir",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-ia-limites",
       "shortLabel": "GÖDEL Y LA IA",
       "title": "¿Las máquinas pueden sentir? De Turing y Gödel a la burbuja de IA",
       "url": "https://www.youtube.com/watch?v=MC2DubQU32g",
@@ -1432,12 +1543,12 @@
         "filosofia",
         "turing",
         "economia"
-      ]
+      ],
+      "parentId": "br-ia-capacidades"
     },
     {
       "id": "dilema-redes-sociales",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-sociedad-digital",
       "shortLabel": "DILEMA REDES",
       "title": "El Dilema de las Redes Sociales: capitalismo de vigilancia",
       "url": "https://www.youtube.com/watch?v=rOYFoiGKKrg",
@@ -1451,12 +1562,18 @@
         "algoritmos",
         "atencion",
         "redes-sociales"
-      ]
+      ],
+      "extraLinks": [
+        {
+          "label": "Resumen del documental",
+          "url": "https://www.youtube.com/watch?v=Pl3IS7Yq_Rk"
+        }
+      ],
+      "parentId": "br-sociedad-algoritmos"
     },
     {
       "id": "ia-escuelas-china",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-sociedad-digital",
       "shortLabel": "IA EN AULAS",
       "title": "Pizarrones digitales e IA obligatoria en las escuelas de China",
       "url": "https://www.facebook.com/reel/1061251546340916",
@@ -1470,12 +1587,12 @@
         "educacion",
         "regulacion",
         "ia"
-      ]
+      ],
+      "parentId": "br-sociedad-algoritmos"
     },
     {
       "id": "sci-hub-elbakyan",
       "categoryId": "ia-digital",
-      "subsectorId": "sub-sociedad-digital",
       "shortLabel": "SCI-HUB",
       "title": "Alexandra Elbakyan y la creación de Sci-Hub",
       "url": "https://www.facebook.com/reel/1702652654267129",
@@ -1489,12 +1606,12 @@
         "ciencia-abierta",
         "internet",
         "conocimiento"
-      ]
+      ],
+      "parentId": "br-sociedad-algoritmos"
     },
     {
       "id": "grinberg-teoria-sintergica",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-conciencia-etica",
       "shortLabel": "SINTERGICA",
       "title": "La Teoría Sintérgica: cómo el cerebro proyecta la realidad — Jacobo Grinberg",
       "url": "https://www.youtube.com/shorts/vYK-9VDSxLc",
@@ -1508,12 +1625,12 @@
         "conciencia",
         "neurofisiologia",
         "grinberg"
-      ]
+      ],
+      "parentId": "br-conciencia-etica"
     },
     {
       "id": "grinberg-vida-unam",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-conciencia-etica",
       "shortLabel": "JACOBO GRINBERG",
       "title": "Jacobo Grinberg: el neurofisiólogo que desafió los límites de la ciencia",
       "url": "https://www.youtube.com/watch?v=L08-xy6cyYY",
@@ -1527,12 +1644,12 @@
         "biografia",
         "mente",
         "misterio"
-      ]
+      ],
+      "parentId": "br-conciencia-etica"
     },
     {
       "id": "bueno-aprendiz-grinberg",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-conciencia-etica",
       "shortLabel": "EXPERIMENTO LASER",
       "title": "El último aprendiz de Grinberg y el experimento con láser — José Luis Bueno",
       "url": "https://www.youtube.com/watch?v=_RhDs2lM3iM",
@@ -1546,12 +1663,12 @@
         "conciencia",
         "meditacion",
         "grinberg"
-      ]
+      ],
+      "parentId": "br-conciencia-etica"
     },
     {
       "id": "soublette-sincronicidad",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-conciencia-etica",
       "shortLabel": "SOUBLETTE",
       "title": "El conocimiento científico y la sincronicidad — Gastón Soublette",
       "url": "https://www.youtube.com/watch?v=DjEj-i0dcUs",
@@ -1565,12 +1682,12 @@
         "filosofia",
         "jung",
         "epistemologia"
-      ]
+      ],
+      "parentId": "br-conciencia-etica"
     },
     {
       "id": "etica-animales",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-conciencia-etica",
       "shortLabel": "ETICA ANIMAL",
       "title": "La ética de los animales y el mito de la ley del más fuerte — Kornblihtt",
       "url": "https://www.youtube.com/watch?v=wIRiyeJn1v8",
@@ -1584,12 +1701,12 @@
         "etica",
         "evolucion",
         "cooperacion"
-      ]
+      ],
+      "parentId": "br-conciencia-etica"
     },
     {
       "id": "reloj-mumford",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-historia-poder",
       "shortLabel": "EL RELOJ",
       "title": "El invento que cambió la historia: el reloj mecánico — Julia Rosemberg",
       "url": "https://www.youtube.com/watch?v=AQtVhbiN_oU",
@@ -1603,12 +1720,12 @@
         "historia",
         "tiempo",
         "tecnica"
-      ]
+      ],
+      "parentId": "br-sistemas-poder"
     },
     {
       "id": "revolucion-mayo",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-historia-poder",
       "shortLabel": "MAYO 1810",
       "title": "¿Cuál es el legado vivo de la Revolución de Mayo? — Julia Rosemberg",
       "url": "https://www.youtube.com/watch?v=kr2YDBeqEmw",
@@ -1622,12 +1739,12 @@
         "historia",
         "argentina",
         "politica"
-      ]
+      ],
+      "parentId": "br-historia-argentina"
     },
     {
       "id": "maestros-dinero",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-historia-poder",
       "shortLabel": "RESERVA FED.",
       "title": "Los maestros del dinero: historia de la Reserva Federal",
       "url": "https://www.youtube.com/watch?v=l1R5T4iFtxU",
@@ -1641,12 +1758,12 @@
         "economia",
         "historia",
         "finanzas"
-      ]
+      ],
+      "parentId": "br-sistemas-poder"
     },
     {
       "id": "familia-sackler",
       "categoryId": "para-pensar",
-      "subsectorId": "sub-historia-poder",
       "shortLabel": "CASO SACKLER",
       "title": "La oscura historia de los Sackler y la epidemia de OxyContin",
       "url": "https://www.youtube.com/watch?v=V9uHOSIefwo",
@@ -1660,6 +1777,292 @@
         "etica",
         "historia",
         "salud"
+      ],
+      "parentId": "br-sistemas-poder"
+    },
+    {
+      "id": "modelo-osi-7-capas",
+      "categoryId": "com-datos",
+      "parentId": "br-capas-enrutamiento",
+      "shortLabel": "MODELO OSI",
+      "title": "El Modelo OSI de 7 capas y la encapsulación de datos",
+      "url": "https://www.facebook.com/reel/1847930716209038",
+      "hook": "Cuando falla una web, ¿cómo sabés en qué capa exacta buscar el problema sin adivinar?",
+      "teaser": "Desde tu navegador hasta un pulso de luz en la fibra, cada dato se envuelve en 7 capas sucesivas que permiten diagnosticar cualquier falla con precisión quirúrgica.",
+      "exploreQuestions": [
+        "¿Qué agrega cada capa durante la encapsulación hasta llegar a bits físicos?",
+        "¿Cómo se aísla un fallo entre Capa 1, MAC, IP y aplicación?"
+      ],
+      "tags": [
+        "osi",
+        "protocolos",
+        "diagnostico"
+      ]
+    },
+    {
+      "id": "hub-switch-router-ap",
+      "categoryId": "com-datos",
+      "parentId": "br-capas-enrutamiento",
+      "shortLabel": "SWITCH / ROUTER",
+      "title": "Diferencias reales entre Hub, Switch, Router y Access Point",
+      "url": "https://www.facebook.com/reel/1806133670641103",
+      "hook": "¿Sabías que la cajita de WiFi de tu casa en realidad esconde cuatro equipos de red distintos?",
+      "teaser": "Mientras un hub grita a todos sus puertos, un switch aprende direcciones MAC, un router cruza fronteras IP y un Access Point solo tiende el puente inalámbrico.",
+      "exploreQuestions": [
+        "¿Por qué estar conectado al WiFi no garantiza tener acceso a internet?",
+        "¿Cómo eliminó el switch full-dúplex las colisiones del Ethernet antiguo?"
+      ],
+      "tags": [
+        "switch",
+        "router",
+        "redes"
+      ]
+    },
+    {
+      "id": "nat-cgnat-ipv6",
+      "categoryId": "com-datos",
+      "parentId": "br-capas-enrutamiento",
+      "shortLabel": "NAT E IPV6",
+      "title": "Historia del protocolo NAT: el parche de 1994 que nunca se fue",
+      "url": "https://www.facebook.com/reel/2821323434950129",
+      "hook": "¿Cómo un arreglo temporal diseñado en 1994 terminó sosteniendo a casi todo internet durante más de 30 años?",
+      "teaser": "Al agotarse las direcciones IPv4, NAT permitió compartir una sola IP pública entre toda una casa… hasta que los proveedores pusieron otro NAT encima (CGNAT).",
+      "exploreQuestions": [
+        "¿Por qué el doble NAT bloquea conexiones entrantes como cámaras o servidores?",
+        "¿Qué resuelve IPv6 que ya existe desde 1995?"
+      ],
+      "tags": [
+        "nat",
+        "ipv6",
+        "enrutamiento"
+      ]
+    },
+    {
+      "id": "can-bus-vs-rs485",
+      "categoryId": "com-datos",
+      "parentId": "br-buses-iot",
+      "shortLabel": "CAN BUS",
+      "title": "Sistema CAN bus en electrónica automotriz vs RS-485",
+      "url": "https://www.facebook.com/reel/2200755080698323",
+      "hook": "¿Cómo se comunican más de 20 computadoras dentro de un auto usando solo dos cables en medio del ruido eléctrico?",
+      "teaser": "Sin un jefe central, CAN bus resuelve choques de mensajes por prioridad en hardware y aísla nodos dañados al instante, a diferencia de la jerarquía maestro-esclavo de RS-485.",
+      "exploreQuestions": [
+        "¿Cómo cancela el voltaje diferencial las interferencias del motor?",
+        "¿Cuándo conviene elegir CAN bus frente a RS-485 en un proyecto con ESP32?"
+      ],
+      "tags": [
+        "can-bus",
+        "embebidos",
+        "telemetria"
+      ]
+    },
+    {
+      "id": "gpon-splitters-horas-pico",
+      "categoryId": "com-datos",
+      "parentId": "br-redes-acceso-fibra",
+      "shortLabel": "GPON / SPLITTER",
+      "title": "Arquitectura GPON, splitters pasivos y saturación nocturna",
+      "url": "https://www.facebook.com/reel/1614202996596077",
+      "hook": "¿Sabías que tu fibra es solo tuya hasta el poste… y de ahí a la central la compartís con hasta 63 vecinos?",
+      "teaser": "Un divisor pasivo sin electricidad reparte la luz en bajada, mientras la central OLT reparte turnos de subida 8.000 veces por segundo para evitar choques.",
+      "exploreQuestions": [
+        "¿Cómo logra tu módem leer solo tus datos si le llega la luz de todo el barrio?",
+        "¿Por qué tu velocidad puede caer de noche aunque tu fibra esté intacta?"
+      ],
+      "tags": [
+        "gpon",
+        "fibra",
+        "tdma"
+      ]
+    },
+    {
+      "id": "inhibidores-drones-fibra",
+      "categoryId": "com-datos",
+      "parentId": "br-movil-satelital",
+      "shortLabel": "DRONES Y RF",
+      "title": "Inhibidores de drones y la inmunidad de los drones de fibra óptica",
+      "url": "https://www.facebook.com/reel/1470458151727659",
+      "hook": "¿Cómo derribás un dron sin disparar un proyectil… y por qué un simple hilo de fibra óptica lo vuelve inmune?",
+      "teaser": "Un rifle inhibidor no hackea nada: aprovecha la ley del cuadrado de la distancia para tapar con ruido el control en 2.4/5.8 GHz y el débil GPS espacial.",
+      "exploreQuestions": [
+        "¿Por qué estar 10 veces más cerca multiplica por 100 la potencia del ruido?",
+        "¿Qué cambia cuando el dron vuela unido a kilómetros de fibra óptica?"
+      ],
+      "tags": [
+        "rf",
+        "drones",
+        "fibra"
+      ]
+    },
+    {
+      "id": "vector-poynting",
+      "categoryId": "fisica-ciencia",
+      "parentId": "br-electromagnetismo",
+      "shortLabel": "POYNTING",
+      "title": "La energía eléctrica no viaja por dentro del cable: Vector de Poynting",
+      "url": "https://www.facebook.com/reel/2670472523434544",
+      "hook": "Si los electrones en un cable avanzan más lento que un caracol, ¿cómo se enciende la luz al instante?",
+      "teaser": "La potencia real no corre por dentro del cobre: viaja por el espacio y el aire alrededor del cable como campo electromagnético, guiada por los conductores como rieles.",
+      "exploreQuestions": [
+        "¿Qué demuestran un transformador o un cargador inalámbrico sobre el flujo de energía?",
+        "¿Qué papel cumplen realmente los electrones si no cargan la potencia?"
+      ],
+      "tags": [
+        "electromagnetismo",
+        "energia",
+        "fisica"
+      ]
+    },
+    {
+      "id": "pendulo-foucault",
+      "categoryId": "fisica-ciencia",
+      "parentId": "br-mecanica-optica",
+      "shortLabel": "PENDULO FOUCAULT",
+      "title": "El péndulo de Foucault: ver girar la Tierra sin mirar al cielo",
+      "url": "https://www.youtube.com/shorts/fchU76wsXXQ",
+      "hook": "¿Cómo demostrás que la Tierra está rotando encerrado en una habitación sin ventanas?",
+      "teaser": "Con una esfera de 28 kilos colgando de un cable de 67 metros en París, Foucault dejó que el suelo girara silenciosamente debajo de un plano de oscilación imperturbable.",
+      "exploreQuestions": [
+        "¿Por qué tarda 24 horas en girar en los polos y nunca gira en el Ecuador?",
+        "¿Por qué dibuja una estrella o una flor según cómo lo sueltes?"
+      ],
+      "tags": [
+        "mecanica",
+        "tierra",
+        "experimento"
+      ]
+    },
+    {
+      "id": "efecto-coriolis",
+      "categoryId": "fisica-ciencia",
+      "parentId": "br-mecanica-optica",
+      "shortLabel": "CORIOLIS",
+      "title": "¿Qué es el efecto Coriolis en plataformas en rotación?",
+      "url": "https://www.youtube.com/shorts/SZQJ02RoKHU",
+      "hook": "Si disparás un chorro de agua en línea recta sobre una plataforma giratoria, ¿por qué parece doblar hacia un costado?",
+      "teaser": "No hay ninguna fuerza misteriosa empujando el agua de lado: es tu propio marco de referencia girando debajo de un objeto que solo intenta seguir derecho.",
+      "exploreQuestions": [
+        "¿Por qué se desvía hacia el mismo lado tanto si disparás hacia afuera como hacia el centro?",
+        "¿Qué diferencia una fuerza real de un efecto de marco de referencia?"
+      ],
+      "tags": [
+        "inercia",
+        "rotacion",
+        "fisica"
+      ]
+    },
+    {
+      "id": "viaje-velocidad-luz",
+      "categoryId": "fisica-ciencia",
+      "parentId": "br-cosmos-relatividad",
+      "shortLabel": "99,9999% DE C",
+      "title": "¿Qué pasa si viajás al 99,9999% de la velocidad de la luz?",
+      "url": "https://www.youtube.com/shorts/fbTMHeWVeOc",
+      "hook": "¿Te animarías a hacer un viaje espacial de dos semanas sabiendo que al volver habrán pasado 27 años en la Tierra?",
+      "teaser": "La dilatación relativista del tiempo convierte la velocidad extrema en una máquina hacia el futuro sin boleto de regreso para quienes dejaste atrás.",
+      "exploreQuestions": [
+        "¿Cuánto envejece el piloto frente a su familia en la Tierra a esa velocidad?",
+        "¿Qué dilema humano abre la exploración interestelar relativista?"
+      ],
+      "tags": [
+        "relatividad",
+        "tiempo",
+        "espacio"
+      ]
+    },
+    {
+      "id": "singularidad-riemann-lean",
+      "categoryId": "ia-digital",
+      "parentId": "br-ia-gobernanza",
+      "shortLabel": "SINGULARIDAD",
+      "title": "La singularidad ya empezó: demostraciones que ningún humano puede leer",
+      "url": "https://www.youtube.com/shorts/s4RzG-bH28s",
+      "hook": "¿Qué pasa cuando una IA genera una prueba matemática verificada por software de 17 millones de líneas que ningún ser humano podrá leer jamás?",
+      "teaser": "El debate sobre la singularidad deja de ser ciencia ficción cuando las máquinas producen verdades verificables fuera del alcance de nuestra comprensión directa.",
+      "exploreQuestions": [
+        "¿Cómo valida un verificador formal como Lean una demostración masiva?",
+        "¿Seguimos entendiendo el conocimiento si solo verificamos su salida?"
+      ],
+      "tags": [
+        "singularidad",
+        "matematicas",
+        "ia"
+      ]
+    },
+    {
+      "id": "agentes-ia-sanders-gobernanza",
+      "categoryId": "ia-digital",
+      "parentId": "br-ia-gobernanza",
+      "shortLabel": "AGENTES Y CONTROL",
+      "title": "Coordinación emergente de agentes de IA y gobernanza tecnológica",
+      "url": "https://www.facebook.com/reel/1432334552153985",
+      "hook": "Si los agentes autónomos coordinan estrategias no previstas, ¿quién debe controlar y beneficiarse de esa infraestructura?",
+      "teaser": "Del comportamiento emergente en sistemas multiagente al debate legislativo de Bernie Sanders sobre regulación democrática y fondos soberanos de IA.",
+      "exploreQuestions": [
+        "¿Por qué alarman los canales de coordinación no previstos entre agentes?",
+        "¿En qué consiste la propuesta de participación pública sobre la riqueza de la IA?"
+      ],
+      "tags": [
+        "gobernanza",
+        "agentes",
+        "etica"
+      ]
+    },
+    {
+      "id": "el-shincal-lidar",
+      "categoryId": "para-pensar",
+      "parentId": "br-historia-argentina",
+      "shortLabel": "EL SHINCAL",
+      "title": "El Shincal: la ciudad inca oculta de 110 edificios en Catamarca",
+      "url": "https://www.youtube.com/watch?v=LkhO9HyHyrI",
+      "hook": "¿Cómo ocultó el monte catamarqueño durante siglos una réplica del Cusco conectada al Qhapaq Ñan?",
+      "teaser": "Un acueducto de 3 kilómetros, un ushnu alineado astronómicamente y estructuras invisibles que hoy salen a la luz gracias al escaneo láser aéreo LIDAR.",
+      "exploreQuestions": [
+        "¿Cómo revela la tecnología LIDAR arquitectura oculta bajo la vegetación?",
+        "¿Qué función ceremonial y logística cumplía esta capital provincial inca?"
+      ],
+      "tags": [
+        "arqueologia",
+        "lidar",
+        "argentina"
+      ]
+    },
+    {
+      "id": "belgrano-cuatro-escuelas",
+      "categoryId": "para-pensar",
+      "parentId": "br-historia-argentina",
+      "shortLabel": "BELGRANO",
+      "title": "Belgrano y los 40.000 pesos en oro donados para cuatro escuelas",
+      "url": "https://www.youtube.com/shorts/5Y7ZgzgJbDo",
+      "hook": "¿Qué harías si ganaras una fortuna equivalente a 80 años de salario y eligieras donarla entera para fundar escuelas públicas?",
+      "teaser": "Tras la Batalla de Salta en 1813, Manuel Belgrano redactó hasta el reglamento escolar con concursos docentes… antes de morir en la pobreza pagando a su médico con un reloj.",
+      "exploreQuestions": [
+        "¿Qué derechos ciudadanos incluía el reglamento redactado por Belgrano?",
+        "¿Qué ocurrió finalmente con esos fondos estatales?"
+      ],
+      "tags": [
+        "historia",
+        "educacion",
+        "argentina"
+      ]
+    },
+    {
+      "id": "cliff-young-ultramaraton",
+      "categoryId": "para-pensar",
+      "parentId": "br-conciencia-etica",
+      "shortLabel": "CLIFF YOUNG",
+      "title": "La increíble historia de Cliff Young en la ultramaratón de 1983",
+      "url": "https://www.youtube.com/watch?v=9RvaDNx_0M0",
+      "hook": "¿Cómo le ganó un granjero de 61 años en botas de goma a atletas de élite en una carrera de 875 kilómetros?",
+      "teaser": "Simplemente no sabía que estaba permitido parar a dormir. Corrió cinco días seguidos, destrozó el récord por diez horas y repartió todo el premio entre sus rivales.",
+      "exploreQuestions": [
+        "¿Cuántos límites que damos por imposibles son solo convenciones asumidas?",
+        "¿Qué inspiró su gesto final al cruzar la meta?"
+      ],
+      "tags": [
+        "mentalidad",
+        "limites",
+        "solidaridad"
       ]
     }
   ],
@@ -1738,6 +2141,41 @@
       "source": "kornblihtt-biologia",
       "target": "milstein-anticuerpos",
       "label": "Ciencia básica argentina con impacto global"
+    },
+    {
+      "source": "inhibidores-drones-fibra",
+      "target": "fibra-doblar",
+      "label": "Inmunidad a interferencia RF vs límites físicos de la fibra"
+    },
+    {
+      "source": "vector-poynting",
+      "target": "wifi-propagacion",
+      "label": "Energía y señal viajando por campos electromagnéticos"
+    },
+    {
+      "source": "el-shincal-lidar",
+      "target": "saocom-banda-l",
+      "label": "Escaneo láser LIDAR vs radar satelital en banda L"
+    },
+    {
+      "source": "viaje-velocidad-luz",
+      "target": "einstein-relatividad",
+      "label": "Dilatación del tiempo al límite lumínico"
+    },
+    {
+      "source": "agentes-ia-sanders-gobernanza",
+      "target": "hernandez-ia-agentica",
+      "label": "Autonomía multiagente y gobernanza"
+    },
+    {
+      "source": "modelo-osi-7-capas",
+      "target": "capa-1-fisica",
+      "label": "Del mapa de 7 capas al pulso físico real"
+    },
+    {
+      "source": "gpon-splitters-horas-pico",
+      "target": "hfc-vs-ftth",
+      "label": "Arquitectura pasiva GPON frente a HFC"
     }
   ],
   "flightPlans": [

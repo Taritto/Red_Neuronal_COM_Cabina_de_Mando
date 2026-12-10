@@ -332,6 +332,11 @@ async function initFlightDeck() {
         } else {
             activePlanHud.classList.add('hidden');
             activePlanName.textContent = '';
+            if (hub) {
+                selectedNodeId = hubId;
+                graph.selectHub();
+                renderSelectedPFD();
+            }
         }
 
         plansList.querySelectorAll('.plan-option').forEach((btn) => {
