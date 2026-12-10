@@ -239,6 +239,9 @@ export function createPFD(contentEl, altimeterEl, callbacks = {}) {
                             )
                             .join('')}
                     </div>
+                    <button type="button" id="pfd-isolate-crosslinks-btn" class="btn-isolate-route">
+                        AISLAR RUTA CONECTADA
+                    </button>
                 </div>
             `
                 : '';
@@ -360,6 +363,15 @@ export function createPFD(contentEl, altimeterEl, callbacks = {}) {
                 }
             });
         });
+
+        const isolateBtn = contentEl.querySelector('#pfd-isolate-crosslinks-btn');
+        if (isolateBtn) {
+            isolateBtn.addEventListener('click', () => {
+                if (typeof callbacks.onIsolateCrossLinks === 'function') {
+                    callbacks.onIsolateCrossLinks(node.id);
+                }
+            });
+        }
     }
 
     function updateAltimeter({

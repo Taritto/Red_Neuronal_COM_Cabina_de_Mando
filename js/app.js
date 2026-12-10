@@ -96,6 +96,7 @@ async function initFlightDeck() {
     const exploredSet = loadExploredIds(validIds);
     let selectedNodeId = hub ? hubId : null;
     let activePlanId = null;
+    let isCrossLinkIsolated = false;
     let lastTierIndex = computeRankProgress(exploredSet.size, nodes.length).tierIndex;
     let toastTimer = null;
 
@@ -152,7 +153,13 @@ async function initFlightDeck() {
                 }
             },
             onJumpToNode: (targetId) => {
+                if (activePlanId || isCrossLinkIsolated) {
+                    graph?.flyPlaneTo(targetId);
+                }
                 selectAndFocusNode(targetId);
+            },
+            onIsolateCrossLinks: (nodeId) => {
+                activateConnectedRoute(nodeId);
             }
         }
     );
@@ -311,9 +318,30 @@ async function initFlightDeck() {
         renderSelectedPFD();
     });
 
-    // Flight Plans Popover
+    // Flight Plans & Connected Route Isolation
+    function activateConnectedRoute(nodeId) {
+        if (!graph || !nodeMap.has(nodeId)) return;
+        activePlanId = null;
+        isCrossLinkIsolated = true;
+
+        graph.isolateCrossLinks(nodeId);
+        selectedNodeId = nodeId;
+        graph.selectNode(nodeId);
+        renderSelectedPFD();
+
+        const node = nodeMap.get(nodeId);
+        activePlanName.textContent = `RUTA CONECTADA: ${(node.shortLabel || node.title).toUpperCase()}`;
+        activePlanHud.classList.remove('hidden');
+        plansBtn.classList.remove('active');
+        clearPlanBtn.classList.add('hidden');
+        plansList.querySelectorAll('.plan-option').forEach((btn) => {
+            btn.classList.remove('active');
+        });
+    }
+
     function applyFlightPlan(planId) {
         activePlanId = planId;
+        isCrossLinkIsolated = false;
         const plan = flightPlans.find((fp) => fp.id === planId) || null;
 
         graph.setFlightPlan(plan);
@@ -324,8 +352,9 @@ async function initFlightDeck() {
         if (plan) {
             activePlanName.textContent = `RUTA ACTIVA: ${plan.name.toUpperCase()}`;
             activePlanHud.classList.remove('hidden');
-            if (plan.nodeIds?.length && nodeMap.has(plan.nodeIds[0])) {
-                selectedNodeId = plan.nodeIds[0];
+            const startId = plan.startNodeId || plan.nodeIds?.[0];
+            if (startId && nodeMap.has(startId)) {
+                selectedNodeId = startId;
                 graph.selectNode(selectedNodeId);
                 renderSelectedPFD();
             }

@@ -477,7 +477,16 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
 
     const tooltipEl = document.getElementById('radar-hud-tooltip');
     const radarWorldEl = document.getElementById('radar-world');
+    const radarPlaneWorldEl = document.getElementById('radar-plane-world');
     const ndScreenEl = containerEl.closest('.nd-screen') || containerEl.parentElement;
+
+    const planeState = {
+        x: 0,
+        y: 0,
+        angleDeg: 0,
+        rafId: null,
+        trailTimer: null
+    };
 
     const cy = window.cytoscape({
         container: containerEl,
@@ -742,16 +751,205 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
                     'z-index': 12,
                     'overlay-opacity': 0
                 }
+            },
+            {
+                selector: 'node.isolated-context-parent',
+                style: {
+                    'opacity': 0.25,
+                    'z-index': 3
+                }
+            },
+            {
+                selector: 'edge.isolated-context-edge',
+                style: {
+                    'width': 1.2,
+                    'line-color': 'data(color)',
+                    'line-style': 'dotted',
+                    'opacity': 0.22,
+                    'curve-style': 'straight',
+                    'z-index': 2,
+                    'overlay-opacity': 0
+                }
             }
         ]
     });
 
+    // Plane SVG Marker & Contrail Helpers
+    let planeMarkerEl = null;
+    let planeTrailEl = null;
+
+    function ensurePlaneElements() {
+        if (!radarPlaneWorldEl || planeMarkerEl) return;
+        radarPlaneWorldEl.innerHTML = '';
+
+        planeTrailEl = createSvgEl('line', {
+            class: 'plane-trail hidden',
+            x1: 0,
+            y1: 0,
+            x2: 0,
+            y2: 0
+        });
+
+        planeMarkerEl = createSvgEl('g', {
+            class: 'plane-icon',
+            transform: 'translate(0, 0) rotate(0)'
+        });
+
+        // Crisp avionic jet silhouette pointing right (+X / 0 deg)
+        planeMarkerEl.appendChild(
+            createSvgEl('path', {
+                d: 'M 19 0 L 5 -4 L -5 -16 L -10 -16 L -4 -3 L -14 -2 L -18 -7 L -21 -7 L -18 0 L -21 7 L -18 7 L -14 2 L -4 3 L -10 16 L -5 16 L 5 4 Z',
+                fill: '#ffffff',
+                stroke: '#00E5FF',
+                'stroke-width': 1.4,
+                'stroke-linejoin': 'round'
+            })
+        );
+
+        radarPlaneWorldEl.appendChild(planeTrailEl);
+        radarPlaneWorldEl.appendChild(planeMarkerEl);
+    }
+
+    function updatePlaneVisual() {
+        if (!planeMarkerEl) return;
+        planeMarkerEl.setAttribute(
+            'transform',
+            `translate(${planeState.x.toFixed(1)}, ${planeState.y.toFixed(1)}) rotate(${planeState.angleDeg.toFixed(1)})`
+        );
+    }
+
+    function placePlaneAt(nodeId, nextTargetId = null) {
+        if (!radarPlaneWorldEl) return;
+        ensurePlaneElements();
+        if (planeState.rafId) {
+            cancelAnimationFrame(planeState.rafId);
+            planeState.rafId = null;
+        }
+        if (planeState.trailTimer) {
+            clearTimeout(planeState.trailTimer);
+            planeState.trailTimer = null;
+        }
+
+        const ele = cy.getElementById(nodeId);
+        if (ele.empty()) return;
+        const pos = ele.position();
+        planeState.x = pos.x;
+        planeState.y = pos.y;
+        planeState.angleDeg = 0;
+
+        if (nextTargetId) {
+            const nextEle = cy.getElementById(nextTargetId);
+            if (!nextEle.empty()) {
+                const np = nextEle.position();
+                planeState.angleDeg = (Math.atan2(np.y - pos.y, np.x - pos.x) * 180) / Math.PI;
+            }
+        }
+
+        if (planeTrailEl) {
+            planeTrailEl.classList.add('hidden');
+        }
+        radarPlaneWorldEl.classList.remove('hidden');
+        updatePlaneVisual();
+    }
+
+    function flyPlaneTo(targetId) {
+        if (!radarPlaneWorldEl || !isFlightPlanActive) return;
+        ensurePlaneElements();
+        const targetEle = cy.getElementById(targetId);
+        if (targetEle.empty()) return;
+
+        const startX = planeState.x;
+        const startY = planeState.y;
+        const endPos = targetEle.position();
+        const dx = endPos.x - startX;
+        const dy = endPos.y - startY;
+
+        if (Math.hypot(dx, dy) < 2) {
+            placePlaneAt(targetId);
+            return;
+        }
+
+        if (planeState.rafId) {
+            cancelAnimationFrame(planeState.rafId);
+        }
+        if (planeState.trailTimer) {
+            clearTimeout(planeState.trailTimer);
+        }
+
+        const targetAngle = (Math.atan2(dy, dx) * 180) / Math.PI;
+        planeState.angleDeg = targetAngle;
+
+        if (planeTrailEl) {
+            planeTrailEl.setAttribute('x1', startX.toFixed(1));
+            planeTrailEl.setAttribute('y1', startY.toFixed(1));
+            planeTrailEl.setAttribute('x2', startX.toFixed(1));
+            planeTrailEl.setAttribute('y2', startY.toFixed(1));
+            planeTrailEl.style.opacity = '0.9';
+            planeTrailEl.classList.remove('hidden');
+        }
+
+        const duration = 450;
+        const t0 = performance.now();
+
+        const easeInOutCubic = (t) =>
+            t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+        function step(now) {
+            const raw = Math.min(1, (now - t0) / duration);
+            const eased = easeInOutCubic(raw);
+
+            planeState.x = startX + dx * eased;
+            planeState.y = startY + dy * eased;
+            updatePlaneVisual();
+
+            if (planeTrailEl) {
+                planeTrailEl.setAttribute('x2', planeState.x.toFixed(1));
+                planeTrailEl.setAttribute('y2', planeState.y.toFixed(1));
+                planeTrailEl.style.opacity = String((0.9 * (1 - raw * 0.65)).toFixed(2));
+            }
+
+            if (raw < 1) {
+                planeState.rafId = requestAnimationFrame(step);
+            } else {
+                planeState.rafId = null;
+                if (planeTrailEl) {
+                    planeTrailEl.style.opacity = '0';
+                    planeState.trailTimer = setTimeout(() => {
+                        planeTrailEl.classList.add('hidden');
+                    }, 180);
+                }
+            }
+        }
+
+        radarPlaneWorldEl.classList.remove('hidden');
+        planeState.rafId = requestAnimationFrame(step);
+    }
+
+    function hidePlane() {
+        if (planeState.rafId) {
+            cancelAnimationFrame(planeState.rafId);
+            planeState.rafId = null;
+        }
+        if (planeState.trailTimer) {
+            clearTimeout(planeState.trailTimer);
+            planeState.trailTimer = null;
+        }
+        if (radarPlaneWorldEl) {
+            radarPlaneWorldEl.classList.add('hidden');
+        }
+    }
+
     // 1:1 World-Space SVG Radar Sync (rAF-throttled, transform-only)
     function applyRadarTransform() {
-        if (!radarWorldEl) return;
         const pan = cy.pan();
         const zoom = cy.zoom();
-        radarWorldEl.setAttribute('transform', `translate(${pan.x}, ${pan.y}) scale(${zoom})`);
+        const t = `translate(${pan.x}, ${pan.y}) scale(${zoom})`;
+        if (radarWorldEl) {
+            radarWorldEl.setAttribute('transform', t);
+        }
+        if (radarPlaneWorldEl) {
+            radarPlaneWorldEl.setAttribute('transform', t);
+        }
     }
 
     function syncRadar() {
@@ -1092,6 +1290,26 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         hideTooltip();
         const nodeId = evt.target.id();
         selectNode(nodeId);
+        if (isFlightPlanActive) {
+            flyPlaneTo(nodeId);
+            cy.stop(false);
+            cy.animate(
+                {
+                    center: { eles: evt.target },
+                    zoom: Math.max(cy.zoom(), 1.1)
+                },
+                { duration: 240, easing: 'ease-out-cubic' }
+            );
+        } else {
+            cy.stop(false);
+            cy.animate(
+                {
+                    center: { eles: evt.target },
+                    zoom: Math.max(cy.zoom(), 1.35)
+                },
+                { duration: 240, easing: 'ease-out-cubic' }
+            );
+        }
         if (typeof callbacks.onSelectNode === 'function') {
             callbacks.onSelectNode(nodeId);
         }
@@ -1196,8 +1414,10 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
     }
 
     function exitFlightPlanMode(animate = true) {
-        cy.edges('.flight-plan-edge').remove();
+        hidePlane();
+        cy.edges('.flight-plan-edge, .isolated-context-edge').remove();
         cy.nodes('.flight-plan-node').removeClass('flight-plan-node');
+        cy.nodes('.isolated-context-parent').removeClass('isolated-context-parent');
 
         activePlanNodes.forEach((id) => {
             const n = cy.getElementById(id);
@@ -1227,7 +1447,180 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         });
 
         updateDynamicRadarRings();
-        fitElements(cy.elements(':visible'), animate ? 280 : 0);
+        fitElements(cy.elements(':visible'), animate ? 260 : 0);
+    }
+
+    function enterIsolatedRoute({ id, startNodeId, nodeIds, edges }) {
+        if (isFlightPlanActive) {
+            exitFlightPlanMode(false);
+        }
+
+        const validSet = new Set(
+            (nodeIds || []).filter((nid) => !cy.getElementById(nid).empty())
+        );
+        if (validSet.size === 0) return;
+
+        const rootId = startNodeId && validSet.has(startNodeId) ? startNodeId : [...validSet][0];
+        const rawEdges = (edges || []).filter(
+            ([s, t]) => validSet.has(s) && validSet.has(t) && s !== t
+        );
+
+        // Build adjacency list and BFS levels from rootId for clean hierarchical left-to-right tree
+        const adj = new Map([...validSet].map((nid) => [nid, []]));
+        rawEdges.forEach(([s, t]) => {
+            adj.get(s).push(t);
+        });
+
+        const levelOf = new Map();
+        const bfsOrder = [];
+        const bfsParent = new Map();
+        const queue = [rootId];
+        levelOf.set(rootId, 0);
+
+        while (queue.length > 0) {
+            const cur = queue.shift();
+            bfsOrder.push(cur);
+            const curLvl = levelOf.get(cur);
+            for (const nxt of adj.get(cur) || []) {
+                if (!levelOf.has(nxt)) {
+                    levelOf.set(nxt, curLvl + 1);
+                    bfsParent.set(nxt, cur);
+                    queue.push(nxt);
+                }
+            }
+        }
+
+        // Include any remaining nodes not reached via directed edges
+        for (const nid of validSet) {
+            if (!levelOf.has(nid)) {
+                levelOf.set(nid, 0);
+                bfsOrder.push(nid);
+            }
+        }
+
+        const nodesByLevel = new Map();
+        let maxLevel = 0;
+        bfsOrder.forEach((nid) => {
+            const lvl = levelOf.get(nid);
+            if (lvl > maxLevel) maxLevel = lvl;
+            if (!nodesByLevel.has(lvl)) nodesByLevel.set(lvl, []);
+            nodesByLevel.get(lvl).push(nid);
+        });
+
+        isFlightPlanActive = true;
+        activePlanNodes = bfsOrder;
+
+        // Collect immediate parents for subtle sector context (opacity: 0.25)
+        const contextParents = new Map(); // parentId -> childIds[]
+        bfsOrder.forEach((nid) => {
+            const pId = parentGraphIdMap.get(nid);
+            if (pId && !validSet.has(pId) && !cy.getElementById(pId).empty()) {
+                if (!contextParents.has(pId)) contextParents.set(pId, []);
+                contextParents.get(pId).push(nid);
+            }
+        });
+
+        cy.nodes().forEach((n) => {
+            const nid = n.id();
+            if (validSet.has(nid)) {
+                n.removeClass('collapsed-hidden flight-plan-hidden isolated-context-parent');
+                n.addClass('flight-plan-node');
+            } else if (contextParents.has(nid)) {
+                n.removeClass('collapsed-hidden flight-plan-hidden');
+                n.addClass('isolated-context-parent');
+            } else {
+                n.addClass('flight-plan-hidden');
+            }
+        });
+        cy.edges().forEach((e) => {
+            e.addClass('flight-plan-hidden');
+        });
+
+        // Position nodes left-to-right by BFS level, keeping branches ordered by parent Y
+        const stepX = maxLevel === 0 ? 0 : Math.max(190, Math.min(235, 980 / maxLevel));
+        const stepY = 170;
+        const posMap = new Map();
+
+        for (let lvl = 0; lvl <= maxLevel; lvl++) {
+            const list = nodesByLevel.get(lvl) || [];
+            list.sort((a, b) => {
+                const pa = bfsParent.get(a);
+                const pb = bfsParent.get(b);
+                const ya = pa && posMap.has(pa) ? posMap.get(pa).y : 0;
+                const yb = pb && posMap.has(pb) ? posMap.get(pb).y : 0;
+                return ya - yb;
+            });
+
+            const x = Math.round((lvl - maxLevel / 2) * stepX);
+            list.forEach((nid, idx) => {
+                const y = Math.round((idx - (list.length - 1) / 2) * stepY);
+                posMap.set(nid, { x, y });
+            });
+        }
+
+        bfsOrder.forEach((nid, idx) => {
+            const n = cy.getElementById(nid);
+            if (!n.data('origLabel')) {
+                n.data('origLabel', n.data('label'));
+            }
+            const num = String(idx + 1).padStart(2, '0');
+            n.data('label', `${num}\n${n.data('origLabel')}`);
+            n.position(posMap.get(nid));
+        });
+
+        // Position subtle context parent nodes outside the route corridor + faint guide lines
+        const contextEdges = [];
+        contextParents.forEach((childIds, pId) => {
+            const pNode = cy.getElementById(pId);
+            let sumX = 0;
+            let minY = Infinity;
+            let maxY = -Infinity;
+            childIds.forEach((cid) => {
+                const p = posMap.get(cid);
+                sumX += p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.y > maxY) maxY = p.y;
+            });
+            const avgX = Math.round(sumX / childIds.length);
+            const placeAbove = Math.abs(minY) <= Math.abs(maxY);
+            const ctxY = placeAbove ? minY - 125 : maxY + 125;
+            pNode.position({ x: avgX, y: ctxY });
+
+            childIds.forEach((cid) => {
+                contextEdges.push({
+                    group: 'edges',
+                    data: {
+                        id: `ctx-${pId}-${cid}`,
+                        source: pId,
+                        target: cid,
+                        color: pNode.data('color') || '#00E5FF'
+                    },
+                    classes: 'isolated-context-edge'
+                });
+            });
+        });
+
+        const routeEdges = rawEdges.map(([s, t], i) => ({
+            group: 'edges',
+            data: {
+                id: `fp-${id}-${i}-${s}-${t}`,
+                source: s,
+                target: t
+            },
+            classes: 'flight-plan-edge'
+        }));
+
+        if (routeEdges.length > 0 || contextEdges.length > 0) {
+            cy.add([...contextEdges, ...routeEdges]);
+        }
+
+        currentOuterRadius = renderRadarCompass(radarWorldEl, 3, 0) || currentOuterRadius;
+        lastRenderedDepth = 3;
+        lastRenderedOuterRadius = currentOuterRadius;
+        fitElements(null, 240);
+
+        const firstNext = (adj.get(rootId) || [])[0] || null;
+        placePlaneAt(rootId, firstNext);
     }
 
     function setFlightPlan(plan) {
@@ -1238,69 +1631,55 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
             return;
         }
 
-        if (isFlightPlanActive) {
-            exitFlightPlanMode(false);
-        }
-
-        const validIds = plan.nodeIds.filter((id) => !cy.getElementById(id).empty());
-        if (validIds.length === 0) return;
-
-        isFlightPlanActive = true;
-        activePlanNodes = validIds;
-        const planSet = new Set(validIds);
-
-        // Hide all nodes and edges outside the active flight plan
-        cy.nodes().forEach((n) => {
-            if (planSet.has(n.id())) {
-                n.removeClass('collapsed-hidden flight-plan-hidden');
-                n.addClass('flight-plan-node');
-            } else {
-                n.addClass('flight-plan-hidden');
+        let edges = Array.isArray(plan.edges) ? plan.edges : [];
+        if (edges.length === 0 && plan.nodeIds.length > 1) {
+            edges = [];
+            for (let i = 0; i < plan.nodeIds.length - 1; i++) {
+                edges.push([plan.nodeIds[i], plan.nodeIds[i + 1]]);
             }
+        }
+
+        enterIsolatedRoute({
+            id: plan.id,
+            startNodeId: plan.startNodeId || plan.nodeIds[0],
+            nodeIds: plan.nodeIds,
+            edges
         });
-        cy.edges().forEach((e) => {
-            e.addClass('flight-plan-hidden');
+    }
+
+    function isolateCrossLinks(startNodeId) {
+        const allLinks = data.crossLinks || [];
+        const adj = new Map();
+        const addAdj = (u, v) => {
+            if (!adj.has(u)) adj.set(u, []);
+            adj.get(u).push(v);
+        };
+        allLinks.forEach((cl) => {
+            addAdj(cl.source, cl.target);
+            addAdj(cl.target, cl.source);
         });
 
-        // Arrange plan nodes in a clean, spacious airway centered at (0, 0)
-        const total = validIds.length;
-        const stepX = total <= 1 ? 0 : Math.max(155, Math.min(200, 1020 / (total - 1)));
-        const yAmp = 68;
+        const visited = new Set([startNodeId]);
+        const queue = [startNodeId];
+        const edges = [];
 
-        validIds.forEach((id, idx) => {
-            const n = cy.getElementById(id);
-            if (!n.data('origLabel')) {
-                n.data('origLabel', n.data('label'));
+        while (queue.length > 0) {
+            const cur = queue.shift();
+            for (const nxt of adj.get(cur) || []) {
+                if (!visited.has(nxt)) {
+                    visited.add(nxt);
+                    edges.push([cur, nxt]);
+                    queue.push(nxt);
+                }
             }
-            const num = String(idx + 1).padStart(2, '0');
-            n.data('label', `${num}\n${n.data('origLabel')}`);
+        }
 
-            const x = Math.round((idx - (total - 1) / 2) * stepX);
-            const y = total <= 1 ? 0 : idx % 2 === 0 ? -yAmp : yAmp;
-            n.position({ x, y });
+        enterIsolatedRoute({
+            id: `cross-${startNodeId}`,
+            startNodeId,
+            nodeIds: [...visited],
+            edges
         });
-
-        const newEdges = [];
-        for (let i = 0; i < validIds.length - 1; i++) {
-            newEdges.push({
-                group: 'edges',
-                data: {
-                    id: `fp-${plan.id}-${i}-${validIds[i]}-${validIds[i + 1]}`,
-                    source: validIds[i],
-                    target: validIds[i + 1]
-                },
-                classes: 'flight-plan-edge'
-            });
-        }
-
-        if (newEdges.length > 0) {
-            cy.add(newEdges);
-        }
-
-        currentOuterRadius = renderRadarCompass(radarWorldEl, 3, 0) || currentOuterRadius;
-        lastRenderedDepth = 3;
-        lastRenderedOuterRadius = currentOuterRadius;
-        fitElements(null, 240);
     }
 
     function zoomIn() {
@@ -1335,6 +1714,8 @@ export function createRadarGraph(containerEl, data, callbacks = {}) {
         focusNode,
         highlightSearch,
         setFlightPlan,
+        isolateCrossLinks,
+        flyPlaneTo,
         zoomIn,
         zoomOut,
         resetView,

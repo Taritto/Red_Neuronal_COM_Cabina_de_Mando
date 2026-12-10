@@ -107,13 +107,18 @@
                         <div id="active-plan-hud" class="active-plan-hud hidden">
                             <span class="plan-dot"></span>
                             <span id="active-plan-name" class="plan-name"></span>
-                            <button type="button" id="hud-clear-plan" class="hud-close" title="Salir del plan de vuelo">
-                                SALIR DEL PLAN &#10005;
+                            <button type="button" id="hud-clear-plan" class="hud-close" title="Salir de la ruta">
+                                SALIR DE RUTA &#10005;
                             </button>
                         </div>
 
                         <!-- Cytoscape Graph Mount -->
                         <div id="cy" class="cy-canvas"></div>
+
+                        <!-- World-Space Plane Overlay (above nodes, non-interactive) -->
+                        <svg id="radar-overlay" class="radar-overlay" aria-hidden="true">
+                            <g id="radar-plane-world" class="hidden"></g>
+                        </svg>
 
                         <!-- Avionic Hover HUD Tooltip -->
                         <div id="radar-hud-tooltip" class="radar-hud-tooltip hidden" aria-hidden="true"></div>

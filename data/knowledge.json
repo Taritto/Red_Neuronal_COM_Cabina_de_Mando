@@ -2182,33 +2182,95 @@
     {
       "id": "ruta-capa-fisica-espacio",
       "name": "Del Cable al Espacio",
-      "description": "Recorré cómo viajan los datos desde un hilo de vidrio hasta constelaciones en órbita.",
+      "description": "Partí del Modelo OSI y bifurcá entre la ruta de la fibra submarina y la ruta satelital.",
+      "startNodeId": "modelo-osi-7-capas",
       "nodeIds": [
+        "modelo-osi-7-capas",
         "capa-1-fisica",
         "fibra-doblar",
+        "gpon-splitters-horas-pico",
         "cables-submarinos",
         "wifi-propagacion",
         "starlink-phased-array",
         "arsat-1"
+      ],
+      "edges": [
+        [
+          "modelo-osi-7-capas",
+          "capa-1-fisica"
+        ],
+        [
+          "capa-1-fisica",
+          "fibra-doblar"
+        ],
+        [
+          "fibra-doblar",
+          "gpon-splitters-horas-pico"
+        ],
+        [
+          "gpon-splitters-horas-pico",
+          "cables-submarinos"
+        ],
+        [
+          "capa-1-fisica",
+          "wifi-propagacion"
+        ],
+        [
+          "wifi-propagacion",
+          "starlink-phased-array"
+        ],
+        [
+          "starlink-phased-array",
+          "arsat-1"
+        ]
       ]
     },
     {
       "id": "ruta-soberania-aeroespacial",
       "name": "Alas y Órbita Argentina",
-      "description": "De los primeros jets en Córdoba a los satélites y lanzadores nacionales.",
+      "description": "Desde Córdoba hacia dos caminos: satélites/lanzadores y la historia aeronáutica nacional.",
+      "startNodeId": "conae-cordoba",
       "nodeIds": [
-        "pulqui-ii",
-        "cicare-vuelo-vertical",
-        "ia-63-pampa-iii",
         "conae-cordoba",
         "saocom-banda-l",
-        "tronador-ii"
+        "arsat-1",
+        "tronador-ii",
+        "pulqui-ii",
+        "cicare-vuelo-vertical",
+        "ia-63-pampa-iii"
+      ],
+      "edges": [
+        [
+          "conae-cordoba",
+          "saocom-banda-l"
+        ],
+        [
+          "saocom-banda-l",
+          "arsat-1"
+        ],
+        [
+          "arsat-1",
+          "tronador-ii"
+        ],
+        [
+          "conae-cordoba",
+          "pulqui-ii"
+        ],
+        [
+          "pulqui-ii",
+          "cicare-vuelo-vertical"
+        ],
+        [
+          "cicare-vuelo-vertical",
+          "ia-63-pampa-iii"
+        ]
       ]
     },
     {
       "id": "ruta-velocidad-inalambrica",
       "name": "Domando el Espectro",
-      "description": "Entendé por qué tu señal vuela… o se frena en horas pico.",
+      "description": "Entendé las ondas electromagnéticas y elegí entre WiFi/MIMO o redes celulares, 6G y LoRa.",
+      "startNodeId": "wifi-propagacion",
       "nodeIds": [
         "wifi-propagacion",
         "wifi-6-ofdma",
@@ -2216,30 +2278,110 @@
         "lte-plus",
         "redes-6g",
         "lora-chirps"
+      ],
+      "edges": [
+        [
+          "wifi-propagacion",
+          "wifi-6-ofdma"
+        ],
+        [
+          "wifi-6-ofdma",
+          "mimo-wifi-5g"
+        ],
+        [
+          "wifi-propagacion",
+          "lte-plus"
+        ],
+        [
+          "lte-plus",
+          "redes-6g"
+        ],
+        [
+          "lte-plus",
+          "lora-chirps"
+        ]
       ]
     },
     {
       "id": "ruta-limites-mente-ia",
       "name": "Mente, Realidad e IA",
-      "description": "Cruzá percepción humana, filosofía de la computación y los verdaderos límites de la IA.",
+      "description": "Desde la percepción humana hacia dos bifurcaciones: límites matemáticos de la IA y control social.",
+      "startNodeId": "ojo-humano-vision",
       "nodeIds": [
         "ojo-humano-vision",
         "grinberg-teoria-sintergica",
         "mantaras-hype-ia",
         "maquinas-sentir",
-        "dilema-redes-sociales"
+        "singularidad-riemann-lean",
+        "dilema-redes-sociales",
+        "agentes-ia-sanders-gobernanza"
+      ],
+      "edges": [
+        [
+          "ojo-humano-vision",
+          "grinberg-teoria-sintergica"
+        ],
+        [
+          "grinberg-teoria-sintergica",
+          "mantaras-hype-ia"
+        ],
+        [
+          "mantaras-hype-ia",
+          "maquinas-sentir"
+        ],
+        [
+          "maquinas-sentir",
+          "singularidad-riemann-lean"
+        ],
+        [
+          "ojo-humano-vision",
+          "dilema-redes-sociales"
+        ],
+        [
+          "dilema-redes-sociales",
+          "agentes-ia-sanders-gobernanza"
+        ]
       ]
     },
     {
       "id": "ruta-fisica-invisible",
       "name": "Física que No Se Ve",
-      "description": "Del cobre que frena imanes a la relatividad que calibra tu GPS y las ondas WiFi.",
+      "description": "Del Vector de Poynting hacia electromagnetismo aplicado o relatividad y rotación terrestre.",
+      "startNodeId": "vector-poynting",
       "nodeIds": [
+        "vector-poynting",
         "corrientes-foucault",
         "usbc-negociacion",
-        "wifi-propagacion",
-        "edelstein-universo",
-        "levitacion-cuantica"
+        "levitacion-cuantica",
+        "pendulo-foucault",
+        "einstein-relatividad",
+        "viaje-velocidad-luz"
+      ],
+      "edges": [
+        [
+          "vector-poynting",
+          "corrientes-foucault"
+        ],
+        [
+          "corrientes-foucault",
+          "usbc-negociacion"
+        ],
+        [
+          "usbc-negociacion",
+          "levitacion-cuantica"
+        ],
+        [
+          "vector-poynting",
+          "pendulo-foucault"
+        ],
+        [
+          "pendulo-foucault",
+          "einstein-relatividad"
+        ],
+        [
+          "einstein-relatividad",
+          "viaje-velocidad-luz"
+        ]
       ]
     }
   ]
